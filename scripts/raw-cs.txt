@@ -1,0 +1,186 @@
+#PLCiOXwirraUDUYF_qDYcZV8Hce8dsE_Ho|A level (7516-7517): AQA Specification Order
+MbhngdzKNJQ|SLR1 4.1.1 Intro to programming, part 1: data types|13:52|prog-1
+qH0TDaEVbsA|SLR1 4.1.1 Intro to programming, part 2: basic constructs|5:02|prog-2
+gaxtxKkgmA0|SLR1 4.1.1 Intro to programming, part 3: variables and constants|6:18|prog-4
+cFu3d6O1JR4|SLR1 4.1.1 Intro to programming, part 4: mathematical operators|11:50|prog-3
+euZMOD5JJeM|SLR1 4.1.1 Intro to programming, part 5: string handling|18:35|prog-4
+PukSMANHTpE|SLR1 4.1.1 Intro to programming, part 6: random numbers|5:26|prog-5
+UO4JuqwHEzc|SLR2 4.1.1 Exception handling|4:34|prog-5
+jWGWpz7Nw7g|SLR2 4.1.1 Subroutines, interfaces and parameters|14:26|prog-6
+azodqhkmpQo|SLR2 4.1.1 Local and global variables|4:18|prog-7
+w8FR1V1s02M|SLR2 4.1.1 Use of stack frames with subroutines|7:02|prog-7
+KdoCmyZYoMk|SLR2 4.1.1 Recursion|13:46|prog-8
+7UynGrLAVsA|SLR3 4.1.2 Characteristics of programming paradigms|6:31|prog-9
+9hvBbM2UXps|SLR3 4.1.2 Structured approach to program design|4:01|prog-9
+Gjt7_NDeQW4|SLR3 4.1.2 Object-oriented programming, part 1|7:25|prog-10
+4bOuyLadZsg|SLR3 4.1.2 Object-oriented programming, part 2|8:31|prog-10
+NLk3NXFhfL8|SLR3 4.1.2 Object-oriented programming, part 3|3:47|prog-10
+SFj1rgXGXek|SLR3 4.1.2 Object-oriented programming, part 4|4:55|prog-10
+emP9Ldd2QAY|SLR3 4.1.2 Object-oriented programming, part 5|9:34|prog-10
+Rl9a2AHIbJg|SLR4 4.2.1 Data structures|2:14|ds-1
+5MbU6n7V_8o|SLR4 4.2.1 Arrays, lists and tuples|8:56|ds-1
+LukY-_m-FGA|SLR4 4.2.1 File handling|7:27|ds-1
+YlZk7EcvDFQ|SLR4 4.2.1 Static and dynamic data structures|8:41|ds-2
+0-4yCedmjCM|SLR4 4.2.2-3 Stacks and queues, part 1|8:31|ds-3,ds-4
+bjVUBipLk28|SLR4 4.2.2-3 Stacks and queues, part 2|9:47|ds-3,ds-4
+VNcEvm6482U|SLR4 4.2.4 Graphs|8:40|ds-5
+GadLtCyEOGE|SLR4 4.2.5 Relationship between trees and graphs|1:58|ds-6
+pCNBG991QNA|SLR4 4.2.5 Trees and binary trees|4:59|ds-6
+3BUVPY_dskM|SLR4 4.2.6 Hash tables, part 1|6:47|ds-7
+cnMpgzB-1Iw|SLR4 4.2.6 Hash tables, part 2|5:35|ds-7
+fMY6k0AV71s|SLR4 4.2.7 Dictionaries|2:56|ds-8
+w0IGyI8k81k|SLR4 4.2.8 Vectors, part 1: overview and representation|2:57|ds-9
+y7id13BlYio|SLR4 4.2.8 Vectors, part 2: visualising vectors and maths|3:08|ds-9
+tN5jEhCSknQ|SLR4 4.2.8 Vectors, part 3: convex combination|3:16|ds-9
+yKOGfaPwhvg|SLR4 4.2.8 Vectors, part 4: dot or scalar product|2:19|ds-9
+yyUEYXX84ko|SLR4 4.2.8 Vectors, part 5: applications of dot product|4:15|ds-9
+mUI0iuMZgZQ|SLR5 4.3.1 Graph traversal algorithms|17:15|algo-1
+6IOznxW_8XE|SLR5 4.3.2 Tree traversal algorithms|15:05|algo-2
+AbPGbgfhIuM|SLR5 4.3.3 Reverse Polish notation, part 1|8:32|algo-3
+FnFBSvO-NlM|SLR5 4.3.3 Reverse Polish notation, part 2|6:46|algo-3
+Tgipw4Zdfng|SLR5 4.3.4 Linear search|13:02|algo-4
+hGGUpGJZGHU|SLR5 4.3.4 Binary search|13:06|algo-4
+fygJaTE7r8A|SLR5 4.3.5 Bubble sort|17:58|algo-5
+cDvkGmtnvoA|SLR5 4.3.5 Merge sort|31:57|algo-5
+9RYGR9kSo1A|SLR5 4.3.6 Dijkstra's shortest path|19:12|algo-6
+HAqkfHXwF1w|SLR6 4.4.1 Analysis and design of algorithms|8:04|theory-1
+gyQ35fAKLds|SLR6 4.4.1 Hand-tracing algorithms|5:57|theory-1
+YF9H7Ae-b4c|SLR6 4.4.1 Converting pseudocode to high-level code|4:33|theory-1
+MGaJm9TbsZg|SLR6 4.4.1 Test data and user feedback|6:39|theory-1
+gHtKNbnscrc|SLR6 4.4.1 Nature of abstraction|2:18|theory-1
+oitO8HnojPo|SLR6 4.4.1 The need for abstraction|2:57|theory-1
+FIcJ-PGT3ZM|SLR6 4.4.1 Procedural, functional and data abstraction|3:57|theory-1
+QekCsMQdZ9o|SLR6 4.4.1 Problem abstraction and reduction|4:44|theory-1
+h4480XSxv4I|SLR6 4.4.1 Problem decomposition|3:07|theory-1
+HMa42JuuGKE|SLR6 4.4.1 Composition|2:13|theory-1
+2O5F8V4c4PQ|SLR6 4.4.1 Automation|2:27|theory-1
+I6LhmYTstd8|SLR7 4.4.2 Finite-state machines|7:06|theory-2
+MpeZKJ56tSs|SLR7 4.4.2 Maths for regular expressions, part 1|10:35|theory-3
+P0kAuel-6_Y|SLR7 4.4.2 Maths for regular expressions, part 2|3:05|theory-3
+CiI4PoulSIc|SLR7 4.4.2 Regular expressions|3:38|theory-3
+O_iEkizlJlg|SLR7 4.4.2 Regular expressions and finite-state machines|4:16|theory-2,theory-3
+BS37rgS6YmA|SLR7 4.4.3 Backus-Naur form and syntax diagrams|6:19|theory-4
+RDCnzSOXIMc|SLR8 4.4.4 Algorithmic complexity, efficiency and permutation|9:18|theory-5
+bFTcmKsz2qM|SLR8 4.4.4 Measures to determine efficiency of algorithms|9:27|theory-5
+hCsJ4E9pjbI|SLR8 4.4.4 Comparison of the complexity of algorithms|10:20|theory-5
+yKFTEGk0y0g|SLR8 4.4.4 Big O notation in practice|6:56|theory-5
+fPW3-wfueMA|SLR8 4.4.4 Limits of algorithms|3:31|theory-6
+1y66vhnamp8|SLR8 4.4.4 Halting problem|1:47|theory-6
+kYrBRgdBlvY|SLR9 4.4.5 Turing machine|4:27|theory-7
+-cEsr5wxIv0|SLR9 4.4.5 Transition functions and state transition diagrams|1:55|theory-7
+ZRtXurXfM5I|SLR9 4.4.5 The importance of the Universal Turing machine|2:37|theory-7
+pX-ORS2hNEQ|SLR10 4.5.1 Numbers|4:11|datarep-1
+oRRX4snRcIM|SLR10 4.5.2 Base-2, 10 and 16 number systems|18:15|datarep-2
+Q9gfQc3vlv4|SLR10 4.5.3 Bits, bytes and unit representation|7:23|datarep-3
+qqpiW9PN_14|SLR11 4.5.4 Binary positive integers|4:39|datarep-4
+1Iaq6dVT3TQ|SLR11 4.5.4 Minimum and maximum unsigned binary|1:27|datarep-4
+fQefAu2ShJw|SLR11 4.5.4 Unsigned binary arithmetic|9:33|datarep-4
+t7qt1o1NTgU|SLR11 4.5.4 Two's complement|6:31|datarep-4
+qkGSmxMDJjM|SLR11 4.5.4 Floating point representation|10:32|datarep-5
+Mprqcu3Edn8|SLR11 4.5.4 Converting between different representations|9:09|datarep-4,datarep-5
+q6Xnux6bAmw|SLR11 4.5.4 Rounding, absolute and relative errors in binary|9:54|datarep-6
+RanJJpM4ZD4|SLR11 4.5.4 Range and precision of binary numbers|1:55|datarep-5
+Q7NaOmwXdxA|SLR11 4.5.4 Floating point normalisation|12:51|datarep-5
+FbqVHNemwQg|SLR11 4.5.4 Floating point normalisation recap|15:18|datarep-5
+9U-uho90tMQ|SLR11 4.5.4 Underflow and overflow|2:08|datarep-5
+BT-TuMg2o98|SLR12 4.5.5 Character sets|7:20|datarep-7
+rrgco6WwbWE|SLR12 4.5.5 Error checking and correction|9:45|datarep-7
+U9rgbXT3X0o|SLR12 4.5.6 Bit patterns and data|3:15|datarep-8
+8AN2kCIW_04|SLR12 4.5.6 Bitmaps|4:51|datarep-8
+jKVSB9fbuOY|SLR12 4.5.6 Calculating storage requirements for bitmaps|1:28|datarep-8
+rN9H86crBvI|SLR12 4.5.6 Bitmap metadata|1:38|datarep-8
+yxa-hjze7sM|SLR12 4.5.6 Vector graphics|2:56|datarep-8
+khTjKD5Y6L4|SLR12 4.5.6 Bitmaps vs vectors|2:39|datarep-8
+kLurAkfJfM0|SLR13 4.5.6 Analogue and digital data signals|3:36|datarep-8
+bC60iinue8E|SLR13 4.5.6 Sample resolution and rate|3:24|datarep-9
+pzX-KdVatnA|SLR13 4.5.6 Calculating sound sample size|1:28|datarep-9
+vM_XLTd4O7g|SLR13 4.5.6 MIDI|1:40|datarep-9
+WEJDDs7GzmI|SLR13 4.5.6 Lossy vs lossless compression|4:56|datarep-10
+gRz4UD-JpQQ|SLR13 4.5.6 Run length and dictionary coding|3:31|datarep-10
+H9yPwA50S_s|SLR13 4.5.6 Encryption: Caesar cipher|3:36|datarep-11
+kGuBPCk3Sn4|SLR13 4.5.6 Encryption: Vernam cipher|3:29|datarep-11
+Nhr7_IwDCo4|SLR14 4.6.1 Hardware and software|2:38|systems-1
+h9MSjqZ4eSQ|SLR14 4.6.1 The nature of applications|4:55|systems-1
+hlAVNEFYiFU|SLR14 4.6.1 Translators, utilities and libraries|9:05|systems-1
+V-rO8wcVmJI|SLR14 4.6.1 The need for operating systems|6:42|systems-1
+cribVOU5G5Y|SLR15 4.6.2 Types of programming languages|3:49|systems-2
+d-ML0HuCZlo|SLR15 4.6.2 Imperative languages: low-level vs high-level|7:22|systems-2
+trt9TA4V5Nk|SLR15 4.6.3 Translators|5:17|systems-3
+9m0BiXo1Ok0|SLR15 4.6.3 Source code, bytecode and object code|2:23|systems-3
+b6GPR3nwQXA|SLR16 4.6.4 Define problems using Boolean logic|6:42|systems-4
+brKZ_9A14Mc|SLR16 4.6.4 Logic gates and truth tables|8:32|systems-4
+CW04a-lXHBs|SLR16 4.6.4 Writing Boolean expressions from logic diagrams|9:12|systems-4,systems-5
+rXoniXBG6EY|SLR16 4.6.4 Half and full adders|6:30|systems-4
+QrcJLljhss4|SLR16 4.6.4 D-type flip-flops|19:49|systems-4
+h6PsmA8wsKg|SLR16 4.6.4 De Morgan's law|14:43|systems-5
+uxbVKQRSpTs|SLR17 4.7.1 Internal components of a computer system|6:46|arch-1
+rKm5mQjVeTM|SLR17 4.7.3 The processor and its major components|9:07|arch-3
+yha_k2zN1Ek|SLR17 4.7.1-2 Von Neumann and Harvard architecture|3:56|arch-1,arch-2
+E2teRS7a2uU|SLR17 4.7.3 Opcodes and operands|3:04|arch-4
+8Nh9QvemW3M|SLR17 4.7.3 Fetch-decode-execute cycle|8:33|arch-3
+WOzjJ6MQ4dc|SLR17 4.7.3 Processor instruction sets|7:40|arch-4
+PPb2wZoi5ao|SLR17 4.7.3 Addressing memory|7:27|arch-4
+PowMuO7hCSc|SLR17 4.7.3 Basic machine code operations|8:18|arch-4
+RXt6jcLPcOA|SLR17 4.7.3 Interrupts|5:05|arch-5
+HhC7KnEwpFQ|SLR17 4.7.3 Performance of the CPU|4:59|arch-5
+QtIe1UY7WDg|SLR18 4.7.4 Input and output devices|10:03|arch-6
+hmKZvsJTiRs|SLR18 4.7.4 Magnetic, optical and flash storage|6:15|arch-6
+QbC2dWSJ3Bc|SLR18 4.7.4 Comparing capacity and speed of storage media|4:34|arch-6
+ZiZF70cxoy8|SLR19 4.8.1 Moral, social, legal and ethical issues, part 1|7:32|consequences-1
+NuQitd0SqXQ|SLR19 4.8.1 Moral, social, legal and ethical issues, part 2|4:57|consequences-1
+s-tV3u7ZWKY|SLR19 4.8.1 Moral, social, legal and ethical issues, part 3|3:22|consequences-1
+FMZyqkIO-sM|SLR19 4.8.1 Moral, social, legal and ethical issues, part 4|7:35|consequences-1
+Rq6AoMF4Ur4|SLR19 4.8.1 Moral, social, legal and ethical issues, part 5|11:26|consequences-1
+fgi7F2cXpOM|SLR20 4.9.1 Data transmission basics|6:33|networks-1
+n2HC3kLwg-s|SLR20 4.9.1 Bit rate, baud rate, bandwidth and latency|4:07|networks-1
+56kwlKYb2KQ|SLR21 4.9.2 Networking topologies|4:32|networks-2
+61x05TgfAFw|SLR21 4.9.2 Client-server and peer-to-peer|2:32|networks-2
+a-SMp6kFaiY|SLR21 4.9.2 Introduction to Wi-Fi|7:06|networks-3
+CJP887Y6v_o|SLR21 4.9.2 CSMA/CA and RTS/CTS|4:55|networks-3
+WlpyPEI-VMg|SLR21 4.9.3 Structure of the internet|9:20|networks-4
+6IZtgZA8exM|SLR21 4.9.3 Packets and packet switching|5:12|networks-4
+DnXrjcDKVto|SLR21 4.9.3 The internet and how it works|5:09|networks-4
+AwNDuyxSh30|SLR21 4.9.3 How firewalls work|2:45|networks-5
+JoxWErGCYT8|SLR21 4.9.3 Symmetric and asymmetric encryption|7:07|networks-5
+8D7fNwnpkFQ|SLR21 4.9.3 Digital certificates and signatures|2:37|networks-5
+Uyzbjxdjdd8|SLR21 4.9.3 Network security threats|4:12|networks-5
+mcHarAiWGt4|SLR21 4.9.3 How to address worms, trojans and viruses|3:33|networks-5
+Xu3NRWJNOWw|SLR22 4.9.4 The TCP/IP stack and MAC addresses|12:27|networks-6
+7L7OLLC7leI|SLR22 4.9.4 Well-known ports|2:59|networks-6
+xVZgfryqRYA|SLR22 4.9.4 Introduction to protocols|3:05|networks-6
+UpESiftyMTE|SLR22 4.9.4 FTP|2:02|networks-6
+SOncAghxB6I|SLR22 4.9.4 SSH|2:28|networks-6
+5ygOZFNfR2I|SLR22 4.9.4 Email servers|2:24|networks-6
+RCHbk8xB5k0|SLR22 4.9.4 Web servers and web browsers|4:09|networks-6
+GQu6WYVAuyY|SLR22 4.9.4 The structure of IP addresses|5:09|networks-7
+0uEoSk4bJeU|SLR22 4.9.4 IPv4 and IPv6|2:29|networks-7
+hC1JCuFwJ78|SLR22 4.9.4 Routable and non-routable IP addresses|2:47|networks-7
+UPGtE6cZIik|SLR22 4.9.4 DHCP|1:56|networks-7
+HmOcRriIP28|SLR22 4.9.4 NAT and port forwarding|4:03|networks-7
+LMMIisGw-U8|SLR22 4.9.4 The client-server model|1:05|networks-8
+_DfM1wLtqqA|SLR22 4.9.4 The WebSocket protocol|1:42|networks-8
+0_bksoBgm8k|SLR22 4.9.4 Web CRUD and REST|2:02|networks-8
+hruQKJN3988|SLR22 4.9.4 JSON and XML|2:09|networks-8
+8kNC8YWmjtc|SLR22 4.9.4 Thin-client and thick-client computing|2:15|networks-8
+c-NwRgv2tTY|SLR23 4.10.1-2 Databases|9:32|db-1,db-2
+BpyTvCtbEkE|SLR23 4.10.3 Normalisation to 3NF|23:18|db-3
+U9nDAYeM8jo|SLR23 4.10.4 SQL|13:46|db-4
+coraKbcMSYk|SLR23 4.10.5 Transaction processing|9:19|db-5
+oFO9fWJxFUs|SLR24 4.11.1 What is Big Data|3:28|bigdata-1
+OTn60xRp9co|SLR24 4.11.1 Data and functional programming|2:39|bigdata-1
+wHWz9GfxEP0|SLR24 4.11.1 Representing Big Data|2:01|bigdata-1
+0kNTlF7hXCY|SLR25 4.12.1 Basics of functional programming|5:29|fp-1
+LZ1wMbnrklA|SLR25 4.12.1 Function and partial function application|7:17|fp-1,fp-2
+Myk5tEHJA7I|SLR25 4.12.1 Composition of functions|1:49|fp-2
+ktTsJ2q4SN0|SLR26 4.12.2 Introduction to Haskell|4:12|fp-3
+xjMmr0x-ZA4|SLR26 4.12.2 Higher-order functions|4:07|fp-3
+nnIrJtz1zjA|SLR26 4.12.3 List operations in functional programming|3:42|fp-4
+mgAn9-FJNe4|SLR27 4.13.1 Introduction to software development|3:56|sdlc-1
+_dJsHM-rJpc|SLR27 4.13.1 Requirements|2:09|sdlc-1
+25QWdM6rVos|SLR27 4.13.1 Design|5:13|sdlc-2
+EKEEl5SsGng|SLR27 4.13.1 Iterative design and development|3:12|sdlc-2,sdlc-3
+kGYu7yCOPqY|SLR27 4.13.1 Implementation|1:36|sdlc-3
+15SFlsUDj18|SLR27 4.13.1 Testing|2:11|sdlc-4
+MP-7k7NisKA|SLR27 4.13.1 Test strategies|5:19|sdlc-4
+WEKtS2ss6Xk|SLR27 4.13.1 Test data and user feedback|5:20|sdlc-4
+jeUmzYw69Ro|SLR27 4.13.1 Evaluation|1:46|sdlc-5

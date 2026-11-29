@@ -1,0 +1,378 @@
+#PLo41lMdYNV1kYoZX3N8PKWuDi5W8RsSOu|Edexcel Pure Maths Year 1 - Chapter 1 Algebraic Expressions|maths-pure1-1
+jBJ9jyOFexA|1.1 Laws of Indices|9:44
+QEVH7cZtrfI|1.2 Expanding Brackets (Double/Triple)|9:04
+kGZBSh8E1ic|1.3 Factorising|17:51
+Xc7-mu_AsAE|1.4 Negative and Fractional Indices|11:48
+F3d5QFhXDEw|1.5 Surds|16:04
+mws32K98PIs|1.6 Rationalising Denominators|12:17
+#PLo41lMdYNV1n-m6LE7lH8DLwnW-k1T166|Edexcel Pure Maths Year 1 - Chapter 2 Quadratics|maths-pure1-2
+EFRNPdml4x8|2.1 Solving Quadratic Equations|14:14
+wb7iOMDoGpI|2.2 Completing The Square|12:10
+WNRrbkzZgN4|2.3 Functions|12:34
+mOka4k123DA|2.4 Quadratic Graphs|11:14
+KKMUZFCbfpc|2.5 The Discriminant|12:28
+dKegNUJV6xI|2.6 Modelling with Quadratics|11:23
+#PLo41lMdYNV1lKKiE8WPuFW_9ndkIsgha2|Edexcel Pure Maths Year 1 - Chapter 3 Equations and Inequalities|maths-pure1-3
+aFjwtcGmrqo|3.1 Linear Simultaneous Equations|9:13
+XEMPIwPoR-k|3.2 Quadratic Simultaneous Equations|4:39
+tSrTGXUgOyQ|3.3 Simultaneous Equations on Graphs|9:12
+SLLJWWyLLE0|3.4 Linear Inequalities|12:15
+QjzpIW8mjag|3.5 Quadratic Inequalities|25:00
+3NiHr5tO-Z4|3.6 Inequalities on Graphs|6:36
+Ya17NCrukUw|3.7 Regions|12:33
+oDIeGc5-odM|Pure Maths EQ - Regions, Inequalities|3:42
+#PLo41lMdYNV1mnrskqtpbIFJoI2zq-bd2A|Edexcel Pure Maths Year 1 - Chapter 4 Graphs and Transformations|maths-pure1-4
+75tznzMUmIA|4.1 Cubic Graphs|22:37
+QroWrdNi2Z8|4.2 Quartic Graphs|21:26
+TNZe8MCzPZ0|4.3 Reciprocal Graphs|18:32
+-I6KxJMApfQ|4.4 Points of Intersection|10:11
+Cm1xLqb8ETk|4.5-4.7 Transformation of Graphs|6:05
+#PLo41lMdYNV1nG2GVM09B4gxjN1IjJBFa-|Edexcel Pure Maths Year 1 - Chapter 5 Straight Lines|maths-pure1-5
+ffKrr2NJb2M|Chapter 5 Straight Lines (Part 1)|5:08
+nUGtF_e-8EQ|Chapter 5 Straight Lines (Part 2)|18:37
+#PLo41lMdYNV1m8EafJw7eQbygliabFXsFJ|Edexcel Pure Maths Year 1 - Chapter 6 Circles|maths-pure1-6
+qU5Yb6qus3o|6.1 Midpoints and Perpendicular Bisectors|8:52
+4OSaGCFYsTo|6.2 Equation of a Circle|12:30
+AJvaV3AwmtU|6.3 Intersections of Straight Lines and Circles|14:36
+1s52gztRWwk|6.4 Use Tangent and Chord Properties (Circles)|12:41
+v55K3_47Xk8|6.5 Circles and Triangles (Circumcircle and Circumcenter)|16:52
+#PLo41lMdYNV1m6VH0PAXbxHv98Vaouzmhl|Edexcel Pure Maths Year 1 - Chapter 7 Algebraic Methods|maths-pure1-7
+HRAHxTEFGUY|7.1 Algebraic Fractions|3:19
+Az1UwyuMRsc|7.2 Dividing Polynomials|24:27
+9wokPv046DA|7.3 The Factor Theorem|12:18
+25rr8aLcJAs|7.4 Mathematical Proof|7:44
+ppKKpdgQnsw|7.5 Methods of Proof|13:28
+WE3mEHtaaWg|Pure Maths EQ - The Factor Theorem|4:53
+#PLo41lMdYNV1lC639HvfPgh3L33jLf0bfj|Edexcel Pure Maths Year 1 - Chapter 8 Binomial Expansion|maths-pure1-8
+38yf7U2VOFk|8.1 Pascal's Triangle|8:45
+ogWnZo43VZI|8.2 Factorial Notation|9:03
+l57CXt3POtE|8.3 The Binomial Expansion|9:36
+VPWDvMSPrfc|8.4 Solving Binomial Problems|13:59
+HqHFkt3d9dE|8.5 Binomial Estimation|4:55
+#PLo41lMdYNV1ldz39sVqG2ORjSnH9e5yHq|Edexcel Pure Maths Year 1 - Chapter 9 Trigonometric Ratios|maths-pure1-9
+8LulO81GDIQ|9.1 The Cosine Rule|6:34
+RoY7hEcRZqg|9.2 The Sine Rule|9:34
+f-6bNM8WJUM|9.3 Areas of Triangles|3:35
+GZixeb0tK5k|9.4 Solving Triangle Problems (Ambiguous Triangle and Modelling)|9:53
+C6lHUTi-FZI|9.5 Graphs of Sine, Cosine and Tangent|8:28
+nN3x0eqj1EI|9.6 Transforming Trigonometric Graphs|6:12
+#PLo41lMdYNV1kbzFeHvjgqhuLsR3xZtC3u|Edexcel Pure Maths Year 1 - Chapter 10 Trigonometric Identities and Equations|maths-pure1-10
+YJccFaBrnug|10.1 Angles in all Four Quadrants (CAST diagram)|9:51
+Wb_0AAKdmvM|10.2 Exact Values of Trigonometrical Ratios|8:32
+kRT6G3P9cgI|10.3 Trigonometric Identities|12:28
+CLe2bI3SzBw|10.4 Solving Trigonometric Equations (Simple)|8:39
+4Bthzh3yoXI|10.5 Harder Trigonometric Equations (Solving using CAST diagram)|16:50
+GYU4TJHeDv4|10.6 Equations and Identities (Solving Quadratic Trigonometric Equations)|13:13
+#PLo41lMdYNV1l7Z3xh8tRALo_HlzZOQjom|Edexcel Pure Maths Year 1 - Chapter 11 Vectors|maths-pure1-11
+rGN_TUi4y3c|11.1 Vectors|5:08
+Q8Kquzg7tDU|11.2 Representing Vectors (Column Vectors, Resultant and Parallel Vectors)|12:55
+hkCdlUCiVjc|11.3 Magnitude and Direction|15:20
+5S6j_K8x8hQ|11.4 Position Vectors|5:54
+89sWEADHtQ4|11.5 Solving Geometric Problems (Parallelogram and Ratios)|11:09
+QWPPcnJ5JIA|11.6 Modelling with Vectors|12:16
+#PLo41lMdYNV1mo-rgpxe9xxFSfb0-_P6k5|Edexcel Pure Maths Year 1 - Chapter 12 Differentiation|maths-pure1-12
+wGufOL7JNlw|12.2 Finding the Derivative (Differentiation from First Principles)|13:06
+y2-GYpb4qKc|12.3 Differentiating x^n (Polynomials)|9:06
+aNfcaayBbX4|12.4 Differentiating Quadratics|4:12
+1HkRRp6eWnU|12.5 Differentiating Functions with Two or more Terms|8:08
+cjZlU0OlJgE|12.6 Gradients, Tangents and Normals|6:58
+pOG8N7kCNwE|12.7 Increasing and Decreasing Functions|7:44
+mKNQE7M8l2s|12.8 Second Order Derivatives|2:49
+mgdE-m-yZi0|12.9 Stationary Points (Maximum and Minimum Points)|7:40
+esVj6AGCDtE|12.10 Sketching Gradient Functions|6:32
+aBAD8dAUV54|12.11 Modelling with Differentiation|17:56
+Hc_VwBccGdY|Pure Maths EQ - Optimisation, Stationary Point, Modelling with Differentiation|12:09
+QKBHtmsF3P0|Pure Maths EQ - Differentiation from First Principles (Reciprocal Function)|3:30
+#PLo41lMdYNV1kUZhVrxovlJihQiahzwivu|Edexcel Pure Maths Year 1 - Chapter 13 Integration|maths-pure1-13
+R40-4F93Q_Y|13.1 Integrating x^n|6:14
+VEwcHfueyHY|13.2 Indefinite Integrals|8:34
+rD2feklOBEw|13.3 Finding Functions (Integrating the Gradient Function)|11:45
+n9ZN4_wyUns|13.4 Definite Integrals|7:34
+Ec1-qiCyP48|13.5 Areas under Curves|8:05
+HtkXXSlUIQg|13.6 Areas Under The x-axis|7:59
+0AKMlJPhwVs|13.7 Areas between Curves and Lines|15:24
+#PLo41lMdYNV1lo5znVdjcSF8KpGPBSe7hO|Edexcel Pure Maths Year 1 - Chapter 14 Exponentials and Logarithms|maths-pure1-14
+kHDbzC5CBck|14.1 Exponential Functions|7:50
+WtRa7ORv_qo|14.2 y=e^x|12:46
+ZjofrUcxKy4|14.3 Exponential Modelling|10:30
+esdKTT_WRxA|14.4 Logarithms|3:41
+ZeZ2hq1PaDk|14.5 Laws of Logarithms|19:32
+Vr7sjspaS3A|14.6 Solving Equations using Logarithms|8:42
+Xhxhol5_yIY|14.7 Working With Natural Logarithms|12:52
+KDreamFiH9Y|14.8 Logarithms and Non-Linear Data|16:24
+0XRDgL3AIbg|Pure Maths EQ - Exponential Modelling and Logarithms|5:41
+#PLo41lMdYNV1mBKLCyU3yuZ6vN8hddYhFz|Edexcel Pure Maths Year 2 - Chapter 1 Algebraic Methods|maths-pure2-1
+iD5jiRol3z4|1.1 Proof By Contradiction|13:40
+lUXNr_1jyXg|1.2 Algebraic Fractions|9:09
+iRH_0VBtjd0|1.3 Partial Fractions|7:50
+CqLpGEickfk|1.4 Repeated Factors (Partial Fractions)|7:52
+bSjyIJ-g1ig|1.5 Algebraic Division (Partial Fractions)|6:26
+Rwr93Z_SxdU|Pure Maths EQ - Algebraic Proof and Proof by Contradiction|5:54
+25rr8aLcJAs|7.4 Mathematical Proof|7:44
+ppKKpdgQnsw|7.5 Methods of Proof|13:28
+G3EfxRccG7w|Pure Maths EQ - Proof by Contradiction (Fraction Problem)|3:48
+#PLo41lMdYNV1narKEOjF0Qm3WopATLWQkj|Edexcel Pure Maths Year 2 - Chapter 2 Functions and Graphs|maths-pure2-2
+XrwqDHgt-HI|2.1 The Modulus Function|6:16
+-VyezK4sTKs|2.1 Solving Modulus Equations|6:23
+2fgMLj-Q7ZA|2.1 Solving Modulus Inequalities|8:10
+x8UjJ4rWXM0|2.2 Functions and Mappings (Domain and Range)|19:58
+QGIBv44OkCM|Restricted Domain and Range and Inverse Functions|15:01
+SFUym8wgjiA|2.3 Composite Functions|9:23
+YEtPIFezeJM|2.4 Inverse Functions|13:45
+vmU8m0W0X2A|2.5 Sketching Modulus Functions|13:10
+Tb1E_HbIUpU|2.6 Combination of Transformations|8:23
+LMyxJTy-WSM|2.7 Solving Modulus Problems|15:16
+Awme0qM1yfE|Pure Maths Yr 2: Composite Functions, Domain/Range Exam Question|10:19
+XS2mYvy2TWM|Pure Maths EQ - Functions, Composite and Inverse Functions, Domain/Range|9:37
+0WNvbfHMeQo|Pure Maths EQ - Modulus Function|10:26
+-vMODk9qWTQ|Pure Maths EQ - Transformation of Graphs and Modulus Function|9:19
+i5qfxRcx3vc|Pure Maths EQ - Modulus Equations and Inequalities (Graphical Method)|8:15
+k3aLMG4LMTA|Pure Maths EQ - Modulus Inequality (Natural Logarithm and Exponentials)|8:04
+#PLo41lMdYNV1lLsYSbrxhWj8KfcCZmXKCR|Edexcel Pure Maths Year 2 - Chapter 3 Sequences and Series|maths-pure2-3
+gOFEmP3oPN0|3.1 Arithmetic Sequences|10:11
+2lX5B_i-4K4|3.2 Arithmetic Series|21:44
+dEv1PFINoIg|3.3 Geometric Sequence|13:41
+BzGXZZKaa3Q|3.4 Geometric Series|10:36
+fGXBcn_9L4g|3.5 Sum to Infinity (Geometric Series)|8:30
+g3E_A598BVs|3.6 Sigma Notation|23:13
+ObfL-LgZAY4|3.7 Recurrence Relations|12:57
+4WrvbqfAfjg|3.8 Modelling with Series|16:02
+03uDkizHDEA|Pure Maths EQ - Convergent Geometric Series|4:45
+22cKcK9XjKQ|Pure Maths EQ - Arithmetic Sequence and Solving Exponential Equations|5:07
+ZeapukdNeuk|Pure Maths EQ - Summation and Arithmetic/Geometric Series|4:48
+AuGiOuxeawE|Pure Maths EQ - Recurrence Relation, Periodic Sequence and Series|8:36
+_IjIMjM4o1I|Pure Maths EQ - Modelling with Sequences and Series|7:40
+#PLo41lMdYNV1mR6vOiegRFfsASSSeeeJcY|Edexcel Pure Maths Year 2 - Chapter 4 Binomial Expansion|maths-pure2-4
+c8ckSeo4Q5g|4.1 Binomial Expansion|15:28
+xTM7Gamjf1M|4.2 Binomial Expansion|9:54
+Z18oUXYkLVY|4.3 Using Partial Fractions in Binomial Expansion (Part 1)|4:53
+rEgfZF9P7rY|4.3 Using Partial Fractions in Binomial Expansion (Part 2)|19:26
+VXf0pKekyyM|Pure Maths EQ - Binomial Expansion, Valid Expansion and Approximation|9:06
+5YT33fvT4ik|Pure Maths EQ - Problem Solving Involving Binomial Expansion|6:40
+3TYcmns6VlY|Pure Maths EQ - Binomial Expansion and Partial Fraction|10:24
+#PLo41lMdYNV1n5TyVi_R-KlRdFJvyWvu7q|Edexcel Pure Maths Year 2 - Chapter 5 Radians|maths-pure2-5
+ikcb1UZCX-Y|5.1 Radians (Angles)|4:45
+Kv7ALnLOf5I|5.2 Arc Length|7:18
+OtG0zEAhek8|5.3 Area of Sectors and Segments|10:33
+HCTALlds7vI|5.5 Small Angle Approximation|14:24
+Eyc6auWOcFM|Pure Maths EQ - Small Angle Approximation, Radians|2:12
+siqPuQPD7F4|Pure Maths EQ - Radians and Newton Raphson, Area of Triangle, Segment and Sector|4:51
+9imgT74m3_w|Pure Maths EQ - Radians and Connected Rates of Change|5:02
+#PLo41lMdYNV1kw4hRmTFiSAT5rY5IShh0D|Edexcel Pure Maths Year 2 - Chapter 6 Trigonometric Functions|maths-pure2-6
+IMdV0ib9YX8|6.1 Secant, Cosecant, Cotangent|5:59
+zudkvczOIWQ|6.2 Graphs of Sec, Cosec and Cot|13:25
+vCOIA66yHkM|6.3 Using Sec, Cosec and Cot|19:32
+ax1joATGk4Y|6.4 Trigonometric Identities|20:38
+MyOXtHDuHRY|6.5 Inverse Trigonometric Functions|7:41
+2HVEoSftmOU|Pure Maths EQ - Arcsin and Arccos, Inverse Trigonometric Functions|5:45
+e52-YAIqyCk|Pure Maths EQ - Proof, Solving Trigonometric Equations and Identities|15:32
+yDTInAG7N8s|Pure Maths EQ - Solving a Trigonometric Equation using Identities|7:54
+MYgq5eLOh9o|Pure Maths EQ - Inverse Trigonometric Function and Equation|6:22
+#PLo41lMdYNV1lWy3yginlDIPm8RV30z5Oz|Edexcel Pure Maths Year 2 - Chapter 7 Trigonometry and Modelling|maths-pure2-7
+JkVLuIYNM6E|7.1 The Addition Formulae|9:04
+6v4-QDhLJYo|7.2 Using the Addition Formulae|7:14
+ksYO2BqrbWQ|7.3 The Double Angle Formulae|12:37
+vWGGQtG9rv0|7.4 Solving Trigonometric Equations|9:03
+n2Jy6E3MtTY|7.5 Maximum and Minimum values of Sin and Cos (Part 1)|10:40
+kt_hcemE-YU|7.5 Equivalent forms of Trigonometric Functions (Part 2)|12:21
+fKPIq15xIw4|7.6 Proving Trigonometric Identities|10:37
+EvaMXkW8OZY|7.7 Modelling with Trigonometric Functions|12:28
+e52-YAIqyCk|Pure Maths EQ - Proof, Solving Trigonometric Equations and Identities|15:32
+1qyqwe8OQuA|Pure Maths EQ - Modelling with Trigonometry, Rsin and Rcos|13:51
+yDTInAG7N8s|Pure Maths EQ - Solving a Trigonometric Equation using Identities|7:54
+MYgq5eLOh9o|Pure Maths EQ - Inverse Trigonometric Function and Equation|6:22
+MeaF80XGf3I|Pure Maths EQ - Reciprocal Trig Functions and Double Angle Formula|4:06
+4Bthzh3yoXI|10.5 Harder Trigonometric Equations (Solving using CAST diagram)|16:50
+GYU4TJHeDv4|10.6 Equations and Identities (Solving Quadratic Trigonometric Equations)|13:13
+#PLo41lMdYNV1n5oZPj66Q2kNPMV6ZvI12t|Edexcel Pure Maths Year 2 - Chapter 8 Parametric Equations|maths-pure2-8
+-6hQWpigB6I|Sketching Natural Logarithmic and Reciprocal Graphs (Prerequisite for 8.1)|14:09
+OdHn7zZN26I|8.1 Parametric Equations (Domain and Range)|10:52
+rATo5PrBbeM|8.2 Using Trigonometric Identities (Parametric and Cartesian)|9:22
+oJGOK2PTA3w|8.3 Sketching Parametric Curves|5:32
+Dyym8pBGiH4|8.4 Points of Intersection|5:28
+hHZcwUF-oJs|8.5 Modelling with Parametric Equations|6:37
+5cJVzRUVGHY|Pure Maths EQ - Parametric Equations (Point of Intersection)|7:01
+44KFMUQWFzM|Pure Maths EQ - Parametric/Cartesian Equation and Parametric Differentiation|10:55
+#PLo41lMdYNV1kf2KATmaDlYnn_GCxdETmM|Edexcel Pure Maths Year 2 - Chapter 9 Differentiation|maths-pure2-9
+5oqAJfgHNUs|9.1 First Principles, Differentiating Sin(x) and Cos(x)|9:51
+VvHda2idTIQ|9.2 Differentiating Exponential and Logarithmic Functions|10:41
+NR6WBpzrnR0|9.3 The Chain Rule|13:53
+1uTvRbqUuWQ|9.4 and 9.5 The Product and Quotient Rule|10:32
+KUiursFi1Gg|9.6 Differentiating Trigonometric Functions (Sec, Cosec, Cot and Tan)|18:51
+w8p-JMve9sU|9.7 Parametric Differentiation|7:29
+21QOvmPSUhQ|9.8 Implicit Differentiation|15:31
+aqP5JkwY6jQ|Derivatives of Inverse Trigonometric Functions|12:51
+FLqDzlYJs8o|9.9 Concavity, Inflection Points and Second Derivatives|13:02
+z12F8-NY5hc|9.10 Connected Rates of Change|13:27
+fDEQgC4pR_A|Pure Maths EQ - Differentiating and Integrating Exponential Functions|6:45
+Uptq5JZaGV0|Pure Maths EQ - Parametric Integration, Differentiation and Tangent|13:42
+vgHY2SlzftE|Pure Maths EQ - Implicit Differentiation and Vertical Tangents|5:01
+U5TjZ8s0KRo|Pure Maths EQ - Connected Rates of Change and Differential Equations|11:22
+Hc_VwBccGdY|Pure Maths EQ - Optimisation, Stationary Point, Modelling with Differentiation|12:09
+T1PyRV_kz80|Pure Maths EQ - Connected Rates of Change 2|6:55
+JVD2AaZu85M|Pure Maths EQ - Gradient and Quotient Rule (Implicit Differentiation)|6:28
+IPOa9mp2ezk|Pure Maths EQ - Rates of Change (Connecting Three Derivatives)|4:14
+pOG8N7kCNwE|12.7 Increasing and Decreasing Functions|7:44
+SVL06dv_pCk|Pure Maths EQ - Implicit Differentiation and Vertical Tangent|5:52
+9imgT74m3_w|Pure Maths EQ - Radians and Connected Rates of Change|5:02
+lKPgFheqbaA|Pure Maths EQ - Parametric Differentiation, Tangent and Cartesian Equation|10:14
+gdMx2AIFRPM|Pure Maths EQ - Cone Problem (Rates of Change and Differential Equations)|9:26
+T-v2JEUV228|Pure Maths EQ - Inverse Differentiation Rule and Inverse Trig|8:14
+2VfB1JetUJc|Pure Maths EQ - Implicit Differentiation (Tangents and Normals)|7:27
+5c8q9zET0x8|Pure Maths EQ - Integration, Differentiating ln and Solving Inequalities|11:12
+0UmrpKRDdoo|Pure Maths EQ - Product Rule, Stationary Points and Discriminants|7:54
+#PLo41lMdYNV1l5hBis2KQTeE_NlQRsoost|Edexcel Pure Maths Year 2 - Chapter 10 Numerical Methods|maths-pure2-10
+Zd6BeEPOVeQ|10.1 Locating Roots|8:20
+aAB7uK_6oYw|10.2 Iteration (Cobweb and Staircase Diagrams)|17:25
+lRl_EHE8EoI|10.3 Newton Raphson Method|6:36
+R6srkQ3l_Dg|10.4 Numerical Methods Application to Modelling|6:58
+siqPuQPD7F4|Pure Maths EQ - Radians and Newton Raphson, Area of Triangle, Segment and Sector|4:51
+wdZApIx2v_Q|Pure Maths EQ - Exponentials and Newton Raphson Method|6:21
+#PLo41lMdYNV1njwJtAqPBNC-9VfRSpDlFQ|Edexcel Pure Maths Year 2 - Chapter 11 Integration|maths-pure2-11
+__Kk0HkYPSs|11.1 Integrating Standard Functions|16:02
+Ohx42DLQo2k|11.2 Integrating f(ax + b)|7:38
+Nu14eFQpxQs|11.3 Using Trigonometric Identities To Integrate|11:31
+Y3czq4E5hjg|11.4 Reverse Chain Rule|17:06
+VirYXQN5Lsc|11.5 Integration By Substitution (Part 1)|9:14
+JhwNLjlZkHY|11.5 Integration By Substitution (Part 2)|14:54
+agzKit1Psoc|11.6 Integration By Parts (Part 1)|8:24
+GQSFBZ_UKtg|11.6 Integration By Parts (Part 2)|14:42
+LZmcSxAn2T4|11.7 Integrating Using Partial Fractions|6:02
+nZAEN6cRs5M|11.8 Finding Areas (Part 1)|7:33
+i4STr1Febh4|11.8 Finding Areas (Part 2)|6:58
+JrJnphEqIf8|Areas as a Limit of a Summation|3:46
+C14io2Wajqo|11.9 The Trapezium Rule (Part 1)|4:13
+tLAiK2KMLis|11.9 The Trapezium Rule (Part 2)|6:05
+T4UR4j7uvCM|11.10 Solving Differential Equations (Part 1)|14:07
+kqsIcBGeykg|Solving Differential Equations (Part 2)|8:48
+fphlOjrauyg|11.11 Modelling with Differential Equations|13:51
+fDEQgC4pR_A|Pure Maths EQ - Differentiating and Integrating Exponential Functions|6:45
+Uptq5JZaGV0|Pure Maths EQ - Parametric Integration, Differentiation and Tangent|13:42
+xnbo_n5jENc|Pure Maths EQ - Integration as a Limit of a Summation|6:34
+6Gdr5zmOKbA|Pure Maths EQ - Setting up and Solving Differential Equations|7:35
+5BW9BKi-oB8|Pure Maths EQ - Trapezium Rule and Logarithms|10:22
+U5TjZ8s0KRo|Pure Maths EQ - Connected Rates of Change and Differential Equations|11:22
+2ZzBJPU_xN4|Pure Maths EQ - Integration by Substitution and Partial Fractions|11:35
+XjjNxNn0VDU|Pure Maths EQ - Partial Fraction and Integration|10:22
+T1PyRV_kz80|Pure Maths EQ - Connected Rates of Change 2|6:55
+Qm69b1krPV0|Pure Maths EQ - Solving a Differential Equation (Particular Solution)|4:49
+nr59Km3qeVw|Pure Maths EQ - Trigonometric Identities and Parametric Integration|13:24
+gdMx2AIFRPM|Pure Maths EQ - Cone Problem (Rates of Change and Differential Equations)|9:26
+nB5f9M5RIkI|Pure Maths EQ - Area Under a Curve (Normal and Chain Rule)|7:15
+7JpouSVqC-g|Pure Maths EQ - Improper Fraction, Polynomial Division, Reverse Chain Rule|8:43
+XmceoFypMys|Pure Maths EQ - Trapezium Rule (Indices and Manipulating Integrals)|5:00
+5c8q9zET0x8|Pure Maths EQ - Integration, Differentiating ln and Solving Inequalities|11:12
+MiPWqZgFsRY|Pure Maths EQ - Integration by Substitution, Definite Integral and Trig Identity|7:07
+#PLo41lMdYNV1lPr1ZJzcrE_uMY48Pj8sYg|Edexcel Pure Maths Year 2 - Chapter 12 Vectors|maths-pure2-12
+wFLuf1ioQy0|Vectors Part 1|5:51
+szRch4UHos8|Vectors Part 2|12:08
+O1AalvU2v4A|Vectors Part 3|27:07
+zzh1-kzshDc|Pure Maths EQ - Vectors, Magnitude, Minimum Value and Ratios|9:52
+T4T5rA4YMgo|Pure Maths EQ - Vectors, Parallelogram Problem, Parallel and Position Vectors|8:38
+ylxgzN58MAg|Pure Maths EQ - Vectors, Parallelogram and Area of a Parallelogram|7:51
+#PLo41lMdYNV1mfw7HrtQY0A40E0DSnE-rH|Edexcel Statistics Year 1 - Chapter 1 Data Collection|maths-stats-1
+y_IavBnNb6o|Data Collection (Part 1) - Random and Non-Random Sampling|4:51
+_kKFd_6Bhag|The Large Data Set - Data Collection (Part 2)|5:44
+_WSfAhcTZSg|Data Collection (Part 3) - Sampling Methods Exam Questions|8:46
+#PLo41lMdYNV1kPRx-8X7qWWpkRPdH1Nwsl|Edexcel Statistics Year 1 - Chapter 2 Measures of Location and Spread|maths-stats-2
+9u5zz0WDihg|2.1 Measures of Central Tendency|14:14
+UkvZC5kD6Dg|2.2 Other Measures of Location (Linear Interpolation)|19:02
+4b8m1I-g320|2.3 Measures of Spread|17:17
+03lM83n_DmQ|2.4 Variance and Standard Deviation|13:05
+EBIhlAc9iYY|2.5 Coding (Mean and Standard Deviation)|11:58
+#PLo41lMdYNV1lH1t38jUoEuhl2iz2LtIhB|Edexcel Statistics Year 1 - Chapter 3 Representation of Data|maths-stats-3
+ReyPWj1FoQw|3.1 Outliers|11:16
+KqMcJua1re0|3.2 Box Plots|7:42
+04sY3xjgCDE|3.4 Histograms|13:51
+#PLo41lMdYNV1mEpCeZhRPg_jxpiRvwKEJv|Edexcel Statistics Year 1 - Chapter 4 Correlation|maths-stats-4
+GkMAe-U6vKA|Correlation (Part 1)|3:25
+2LZ5jBZ7JAA|Correlation (Part 2)|6:14
+#PLo41lMdYNV1m3mP-6Dzs5kiQ3HpRm4KRx|Edexcel Statistics Year 1 - Chapter 5 Probability|maths-stats-5
+CXNRB7Cb7ls|5.1 Calculating Probabilities|5:48
+n5rvsjpGENA|5.2 Venn Diagrams|11:15
+09oWepP9Ksw|5.3 Mutually Exclusive and Independent Events|8:55
+ZCzSjURljEk|5.4 Tree Diagrams|6:17
+#PLo41lMdYNV1k4mcgVktfW7EBZcIcRcQ7P|Edexcel Statistics Year 1 - Chapter 6 Statistical Distributions|maths-stats-6
+39xSv2gEOrM|6.1 Probability Distributions (Part 1)|4:21
+WF5ChqMB4bA|6.1 Probability Distributions (Part 2)|15:35
+3b8gvEKvZAc|6.2 The Binomial Distribution|12:04
+uUUKxKPebH4|6.3 Cumulative Probabilities|22:20
+#PLo41lMdYNV1l1GFUMKxexqSicXzNg5wh4|Edexcel Statistics Year 1 - Chapter 7 Hypothesis Testing|maths-stats-7
+SHH5T2y6xKU|7.1 Hypothesis Testing|5:50
+tPrh007h7MY|7.2 Finding Critical Values (Part 1) - One-Tailed|16:42
+nhlaIaf2fuk|7.2 Finding Critical Values (Part 2) - Two-Tailed|14:33
+9gkZBmnfx00|7.3 One-Tailed Test (Binomial)|16:58
+zEA0RWYiH5w|7.4 Two-Tailed Test|17:48
+#PLo41lMdYNV1keNegTTWraUtlbbtVI939i|Edexcel Statistics Year 2 - Chapter 1 Regression, Correlation and Hypothesis Testing|maths-stats-8
+S5-55vHUnwQ|1.1 Exponential Models|15:57
+PC9hSOUy4S0|1.2 Measuring Correlation|9:37
+6Me-rDeiThQ|1.3 Hypothesis Testing for Zero Correlation|18:28
+#PLo41lMdYNV1mk1_JB9q2LjTOduVUp_9Mn|Edexcel Statistics Year 2 - Chapter 2 Conditional Probability|maths-stats-9
+bO4b33JjQck|2.1 Set Notation|24:11
+ixxyJik2Y-w|2.2 Conditional Probability|12:02
+n5fE8fVZw-c|2.3 Conditional Probabilities in Venn Diagrams|11:01
+aB9IZ4Xw8nw|2.4 Probability Formulae|12:41
+9BXnmMNvas8|2.5 Tree Diagrams|7:51
+#PLo41lMdYNV1kza6lC3k-OqQMbgal-wuo6|Edexcel Statistics Year 2 - Chapter 3 Normal Distribution|maths-stats-10
+_Iz9WYjfYLs|3.1 The Normal Distribution|11:47
+7llEOOofg80|3.2 Finding Probabilities for the Normal Distribution|17:40
+baIKsfM_mlo|3.3 The Inverse Normal Distribution Function|17:27
+FPx0_iYdK4c|3.4 The Standard Normal Distribution|12:34
+ngxMTYy0N8k|3.5 Finding the Mean and Standard Deviation|24:24
+5VKwJ7TORjw|3.6 Approximating the Binomial Distribution|20:25
+9ENXa6c8WrM|3.7 Hypothesis Testing with the Normal Distribution|25:34
+I4Ws-wjBpFw|3.7 Hypothesis Testing with the Normal Distribution (Normal Approximation)|21:21
+RbJTKL3ok18|Conditional Probability - Normal Distribution|10:44
+#PLo41lMdYNV1n5d5SwSNAODA337gVI4Q3d|Edexcel Mechanics Year 1 - Chapter 9 Constant Acceleration|maths-mech-2
+wqCyyBDFZiY|9.1 Displacement-Time Graphs|7:55
+LsqxWVvVSVc|9.2 Velocity-Time Graphs|7:49
+vIfn5FmixO8|9.3 Constant Acceleration Formulae 1|14:19
+5QuBVp39xFs|9.4 Constant Acceleration Formulae 2|10:18
+9Wn4NxtPqSo|9.5 Vertical Motion Under Gravity|17:49
+#PLo41lMdYNV1m56gmndnw4hQ39HvP6SrBm|Edexcel Mechanics Year 1 - Chapter 10 Forces and Motion|maths-mech-3
+xUWJxzLMQ-E|10.1 Force Diagrams|4:31
+3bRskl-Ybac|10.2 Forces as Vectors|7:37
+grphLDoA628|10.3 Forces and Acceleration|8:34
+6ZNEv3ly7Lk|10.4 Motion in 2 Dimensions|7:47
+P_2JLKCspUg|10.5 Connected Particles (Lift and Scale Pan Problems)|29:53
+Xkert5wWQeY|10.6 Pulleys|16:28
+#PLo41lMdYNV1nR8G3u-XCrioD5XeCAghNP|Edexcel Mechanics Year 1 - Chapter 11 Variable Acceleration|maths-mech-4
+qGtP4BJ3hzU|11.1 Functions of Time|5:50
+MRXN08L8IXM|11.2 Using Differentiation|8:07
+EtCyYkxNzns|11.3 Maxima and Minima Problems|3:25
+uTm3fKf7Fyo|11.4 Using Integration|19:47
+uVK3hm70sfM|11.5 Constant Acceleration Formulae (Calculus)|3:33
+#PLo41lMdYNV1nPd1IXh1uIwsKzCbhBSqK6|Edexcel Mechanics Year 2 - Chapter 4 Moments|maths-mech-5
+ZZy4mO1Y-mk|4.1 Moments|7:19
+e_vEfmjmMpo|4.2 Resultant Moments|12:37
+8WOJm4Ig3xo|4.3 Equilibrium|19:33
+V5WkJwZk-zk|4.4 Centres of Mass|12:11
+lR_Hh9TtXpQ|4.5 Tilting|12:11
+#PLo41lMdYNV1k5OgYqd7gQcUin6FjrYPpR|Edexcel Mechanics Year 2 - Chapter 5 Forces and Friction|maths-mech-6
+3_y-vyfQbM8|5.1 Resolving Forces|9:56
+EuUh1RriWGk|5.2 Inclined Planes|16:34
+qtBI_Pq_nbU|5.3 Friction|15:15
+#PLo41lMdYNV1mFUEt-7smdqd1AdAUM5q7X|Edexcel Mechanics Year 2 - Chapter 6 Projectiles|maths-mech-7
+CLHBpeoaLNw|6.1 Horizontal Projection|17:06
+abf28DRe-zo|6.2 Horizontal and Vertical Components|12:12
+dEd7nIxN52Y|6.3 Projection at any Angle|27:17
+aFpyV-NL_T8|6.4 Projectile Motion Formulae|21:31
+kJNOXS7NFRQ|Mechanics Yr 2: Projectiles and Vectors|10:48
+#PLo41lMdYNV1kphodGG4PCibacTWyA413R|Edexcel Mechanics Year 2 - Chapter 7 Application of Forces|maths-mech-8
+QJamaSpGIRU|7.1-7.2 Statics and Modelling|9:58
+VRmq3dbNgc8|7.3 Friction and Static Particles|21:17
+6MN16QRuwTo|7.4 Ladders and Beams (Rigid Bodies Part 1)|23:24
+Nussusa87NI|Mechanics Yr 2: Statics of Rigid Bodies (Ladder Problem) Exam Question|8:33
+xwv0wwojTUc|7.4 Hinges, Beams and Rods (Rigid Bodies Part 2)|28:37
+e6iIdZKLQ0k|Mechanics EQ - Static Rigid Bodies - Hinges|12:04
+lNsUeTMr1pU|7.4 Cylinders, Ramps and Rods (Rigid Bodies Part 3)|26:49
+NDmQLg4iF-A|7.4 Pegs and Strings (Rigid Bodies Part 4)|22:31
+Tz7lQ_LDhaA|7.5 Dynamics and Inclined Planes|12:18
+TmHbx6kCwrs|7.6 Pulleys and Connected Particles|45:48
+#PLo41lMdYNV1l8qJbJM-tq12VWzDlg_C2B|Edexcel Mechanics Year 2 - Chapter 8 Further Kinematics|maths-mech-9
+ZDHaHrmuuk8|8.1 Vectors in Kinematics (Part 1)|11:59
+L0wEvLu5Y2A|8.1 Vectors in Kinematics (Part 2)|19:56
+JZUVyaHmYBk|8.2 Vector Methods with Projectiles|29:05
+JaYwlxbQStU|8.3 Variable Acceleration in 1D|23:25
+ZIVdoLd5C_E|8.4 Differentiating Vectors|17:21
+IwZXwWZ4jns|8.5 Integrating Vectors|17:36
