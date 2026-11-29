@@ -10,6 +10,8 @@ type Db = { collection(path: string): Coll }
 type User = { id(): Promise<string> }
 type ClaudeWindow = Window & { claude?: { use: (name: string) => Promise<unknown> } }
 
+import { supabaseCollection } from './supabase'
+
 export type SyncStatus = 'off' | 'connecting' | 'synced' | 'error'
 const META = 'aurelia-sync-meta'
 const CHUNK = 180_000
@@ -75,15 +77,19 @@ export function createSync(onRemote: (patch: Record<string, unknown>) => void, o
   return {
     async start(local: Record<string, unknown>) {
       const w = window as ClaudeWindow
-      if (!w.claude?.use) { onStatus('off'); return }
+      const sb = w.claude?.use ? null : supabaseCollection(() => onStatus('error'))
+      if (!w.claude?.use && !sb) { onStatus('off'); return }
       onStatus('connecting')
-      const timeout = new Promise<null>(r => setTimeout(() => r(null), 10000))
-      const [db, user] = await Promise.all([Promise.race([w.claude.use('db'), timeout]), Promise.race([w.claude.use('user'), timeout])]) as [Db | null, User | null]
-      if (!db || !user) { onStatus('off'); return }
       try {
-        const id = await user.id()
-        coll = db.collection(`data/users/${id}`)
-        const snap = await coll.get()
+        if (sb) coll = sb
+        else {
+          const timeout = new Promise<null>(r => setTimeout(() => r(null), 10000))
+          const [db, user] = await Promise.all([Promise.race([w.claude!.use('db'), timeout]), Promise.race([w.claude!.use('user'), timeout])]) as [Db | null, User | null]
+          if (!db || !user) { onStatus('off'); return }
+          const id = await user.id()
+          coll = db.collection(`data/users/${id}`)
+        }
+        const snap = await coll!.get()
         const remote = applyRemote(snap.docs)
         for (const [k, r] of Object.entries(remote)) known.set(k, r.n)
         // Push anything local that's newer than (or missing from) the server.
@@ -95,7 +101,7 @@ export function createSync(onRemote: (patch: Record<string, unknown>) => void, o
         if (!Object.keys(remote).length) Object.entries(local).forEach(([k, v]) => { if (!LOCAL_ONLY.has(k)) pending.set(k, v) })
         await flush()
         onStatus('synced')
-        coll.onSnapshot(s => applyRemote(s.docs), () => onStatus('error'))
+        coll!.onSnapshot(s => { applyRemote(s.docs); if (!pending.size) onStatus('synced') }, () => onStatus('error'))
       } catch { coll = null; onStatus('error') }
     },
     push(key: string, value: unknown) {

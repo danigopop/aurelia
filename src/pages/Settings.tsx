@@ -1,3 +1,4 @@
+import { SETUP_SQL, connectSb, disconnectSb, readSbConfig } from '../lib/supabase'
 import { useState } from 'react'
 import { subjects } from '../data/subjects'
 import { terms } from '../data/timetable'
@@ -77,7 +78,7 @@ export function SettingsPage() {
 
         <section className="panel">
           <div className="panel-heading"><div><div className="section-kicker">DATA AND SYNC</div><h2>Your saved data</h2></div><span className={`stage-badge sync-${store.syncStatus}`}>{{ off: 'Sync off', connecting: 'Connecting…', synced: 'Synced', error: 'Sync problem' }[store.syncStatus]}</span></div>
-          <div className="muted-copy">{store.syncStatus === 'synced' ? 'Your progress syncs across every device where you open Aurelia while signed in to Claude.' : store.syncStatus === 'off' ? 'Sync is off here, so this device keeps its own copy. Open Aurelia from its claude.ai link while signed in to sync across your laptop, iPad and phone, or use backup and restore.' : store.syncStatus === 'error' ? 'Sync hit a problem. Your changes are safe on this device and will retry.' : 'Connecting to sync…'} Uploaded papers and Pencil ink stay on the device they were added on.</div>
+          <div className="muted-copy">{store.syncStatus === 'synced' ? ((window as Window & { claude?: unknown }).claude ? 'Your progress syncs across every device where you open Aurelia while signed in to Claude.' : 'Your progress syncs through your Supabase project to every device you connect.') : store.syncStatus === 'off' ? 'Sync is off here, so this device keeps its own copy. Connect sync below to share progress across your laptop, iPad and phone, or use backup and restore.' : store.syncStatus === 'error' ? 'Sync hit a problem. Your changes are safe on this device and will retry.' : 'Connecting to sync…'} Uploaded papers and Pencil ink stay on the device they were added on.</div>
           <div className="settings-actions">
             <button className="ghost-button" onClick={async () => {
               const { aiKey: _omit, ...safe } = state
@@ -101,6 +102,8 @@ export function SettingsPage() {
           </div>
         </section>
 
+        {!(window as Window & { claude?: unknown }).claude && <SupabaseSync />}
+
         <section className="panel">
           <div className="panel-heading"><div><div className="section-kicker">AI TUTORS</div><h2>AI connection</h2></div></div>
           <div className="muted-copy">Inside Claude, the tutors use your Claude account automatically. A key here is a backup: it's used when Aurelia is opened outside Claude, or if Claude is unavailable. Keys starting sk-ant- use Claude; other sk- keys use OpenAI's small, cheap models. The key is stored only on this device and never synced or included in backups.</div>
@@ -116,5 +119,40 @@ export function SettingsPage() {
         </section>
       </div>
     </>
+  )
+}
+
+function SupabaseSync() {
+  const cfg = readSbConfig()
+  const [f, setF] = useState({ url: '', key: '', email: '', password: '' })
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const [showSql, setShowSql] = useState(false)
+  if (cfg) return (
+    <section className="panel">
+      <div className="panel-heading"><div><div className="section-kicker">SYNC</div><h2>Connected to Supabase</h2></div></div>
+      <div className="muted-copy">Signed in as {cfg.email}. Changes sync within about 20 seconds, and straight away when you switch back to Aurelia. Your AI key, uploaded papers and ink stay on this device.</div>
+      <div className="settings-actions"><button className="ghost-button" onClick={() => { disconnectSb(); location.reload() }}>Disconnect this device</button></div>
+    </section>
+  )
+  const go = async () => {
+    setBusy(true); setErr('')
+    try { await connectSb(f.url, f.key, f.email, f.password); location.reload() } catch (e) { setErr(e instanceof Error ? e.message : 'Could not connect') } finally { setBusy(false) }
+  }
+  return (
+    <section className="panel">
+      <div className="panel-heading"><div><div className="section-kicker">SYNC</div><h2>Sync across your devices</h2></div></div>
+      <div className="muted-copy">Connect each device to your free Supabase project with the same details. Everything is stored only on this device; the password is used once to sign in and isn't saved.</div>
+      <label className="field"><span>Project URL</span><input value={f.url} onChange={e => setF({ ...f, url: e.target.value })} placeholder="https://xxxx.supabase.co" autoCapitalize="off" autoCorrect="off" /></label>
+      <label className="field"><span>Publishable (anon) key</span><input value={f.key} onChange={e => setF({ ...f, key: e.target.value })} placeholder="sb_publishable_… or eyJ…" autoCapitalize="off" autoCorrect="off" /></label>
+      <label className="field"><span>Email</span><input type="email" value={f.email} onChange={e => setF({ ...f, email: e.target.value })} autoCapitalize="off" /></label>
+      <label className="field"><span>Password</span><input type="password" value={f.password} onChange={e => setF({ ...f, password: e.target.value })} onKeyDown={e => e.key === 'Enter' && go()} /></label>
+      {err && <div className="callout mistake"><span>{err}</span></div>}
+      <div className="settings-actions">
+        <button className="ghost-button" disabled={busy || !f.url || !f.key || !f.email || !f.password} onClick={go}>{busy ? 'Connecting…' : 'Connect sync'}</button>
+        <button className="text-button" onClick={() => setShowSql(!showSql)}>{showSql ? 'Hide' : 'Show'} setup SQL</button>
+      </div>
+      {showSql && <div className="code-block"><pre><code>{SETUP_SQL}</code></pre><button className="ghost-button" onClick={() => navigator.clipboard?.writeText(SETUP_SQL)}>Copy SQL</button></div>}
+    </section>
   )
 }
