@@ -700,3 +700,8 @@ a.activity-row:hover span{color:var(--text)}
 .ex-letter{display:inline-block;width:18px;font-weight:600;opacity:.75}
 .ex-q .text-button{margin-left:31px}
 .ex-ans{margin:6px 0 0 31px;padding:8px 10px;border-radius:8px;background:rgba(143,198,164,.08);font-size:12px;display:flex;flex-direction:column;gap:3px}
+/* Hide-sidebar toggle (desktop and iPad; phones already use the slide-out menu) */
+.nav-toggle{margin-right:6px}
+.app.nav-hidden .sidebar{display:none}
+@media(max-width:800px){.nav-toggle{display:none}.app.nav-hidden .sidebar{display:flex}}
+.main{overflow-x:clip}

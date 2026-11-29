@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { CalendarDays, Check, ChevronDown, ChevronRight, Menu, Moon, Sparkles, Sun, X } from 'lucide-react'
+import { CalendarDays, Check, ChevronDown, ChevronRight, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sparkles, Sun, X } from 'lucide-react'
 import { navItems, settingsItem } from '../data/nav'
 import { subjects, subjectById, topicById, type SubjectId } from '../data/subjects'
 import { useStore } from '../state/store'
@@ -26,6 +26,16 @@ function useCrumbs(): string[] {
 export function Layout() {
   const { state, set, toast } = useStore()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [navHidden, setNavHidden] = useState(() => { try { return localStorage.getItem('aurelia-nav-hidden') === '1' } catch { return false } })
+  const toggleNav = () => setNavHidden(h => { try { localStorage.setItem('aurelia-nav-hidden', h ? '0' : '1') } catch { /* private mode */ } return !h })
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement
+      if (e.key === '\\' && (e.metaKey || e.ctrlKey) && !el.closest('input, textarea, [contenteditable]')) { e.preventDefault(); toggleNav() }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
   const location = useLocation()
   const navigate = useNavigate()
   const now = useNow()
@@ -39,7 +49,7 @@ export function Layout() {
   const initial = (state.displayName.trim()[0] ?? 'A').toUpperCase()
 
   return (
-    <div className={`app ${state.theme}`}>
+    <div className={`app ${state.theme}${navHidden ? ' nav-hidden' : ''}`}>
       <a className="skip-link" href="#main-content">Skip to content</a>
       {mobileOpen && <button className="mobile-scrim" aria-label="Close menu" onClick={() => setMobileOpen(false)} />}
       <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`} aria-label="Main navigation">
@@ -111,6 +121,7 @@ export function Layout() {
         <header className="topbar">
           <div className="topbar-left">
             <button className="icon-btn mobile-menu" onClick={() => setMobileOpen(true)} aria-label="Open navigation"><Menu size={20} /></button>
+            <button className="icon-btn nav-toggle" onClick={toggleNav} aria-label={navHidden ? 'Show sidebar' : 'Hide sidebar'} title={`${navHidden ? 'Show' : 'Hide'} sidebar (Ctrl/⌘ + \\)`}>{navHidden ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}</button>
             <nav className="breadcrumb" aria-label="Breadcrumb">
               <span>Workspace</span>
               {crumbs.map((c, i) => <span key={c + i} className="crumb"><ChevronRight size={14} />{i === crumbs.length - 1 ? <strong>{c}</strong> : <span>{c}</span>}</span>)}
