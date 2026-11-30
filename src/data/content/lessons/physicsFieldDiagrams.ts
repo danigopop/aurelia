@@ -103,3 +103,42 @@ export const transformer = svg(600, 220, [
   arrow(200, 38, 300, 38, { color: col.gold, width: 1.6 }), arrow(300, 182, 200, 182, { color: col.gold, width: 1.6 }), text(250, 110, 'laminated soft iron core', { size: 11 }), text(250, 128, 'carries the changing flux', { size: 10.5 }),
   text(520, 90, 'Vₛ / Vₚ = Nₛ / Nₚ', { size: 12.5, weight: 700, color: col.gold }), text(520, 112, 'here a step-up', { size: 10.5 }), text(520, 128, 'transformer', { size: 10.5 })
 ].join(''))
+
+// Inverse square law: F against r.
+export const inverseSquare = svg(560, 220, [
+  axes(50, 190, 300, 170, 'r', 'force'), plot(50, 190, 280, 160, r => 1 / (r * r), 1, 5, 0, 1, { color: col.gold }),
+  ...[[1, 'F'], [2, 'F/4'], [3, 'F/9']].map(([r, l]) => { const x = 50 + 280 * ((r as number) - 1) / 4, y = 190 - 160 / ((r as number) ** 2); return circle(x, y, 4, { fill: col.rose, color: col.rose }) + text(x + 8, y - 6, l as string, { anchor: 'start', size: 11 }) + line(x, y, x, 190, { dash: '3 3', opacity: 0.4 }) }).join(''),
+  text(50, 206, 'r', { size: 10.5 }), text(120, 206, '2r', { size: 10.5 }), text(190, 206, '3r', { size: 10.5 }),
+  text(380, 80, 'Double the distance:', { anchor: 'start', size: 11, weight: 700 }), text(380, 98, 'force falls to a quarter.', { anchor: 'start', size: 11 }),
+  text(380, 128, 'Triple it: one ninth.', { anchor: 'start', size: 11 }), text(380, 158, 'F ∝ 1/r²', { anchor: 'start', size: 14, weight: 800, color: col.gold })
+].join(''))
+
+// Radial and uniform field lines.
+export const fieldLines = svg(600, 220, [
+  ...Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return arrow(110 + 22 * Math.cos(a), 105 + 22 * Math.sin(a), 110 + 85 * Math.cos(a), 105 + 85 * Math.sin(a), { color: col.rose, width: 1.3 }) }),
+  circle(110, 105, 16, { fill: col.rose, color: col.rose }), text(110, 110, '+', { size: 16, weight: 800, color: '#17141d' }), text(110, 212, 'radial: lines spread out, E ∝ 1/r²', { size: 10.5 }),
+  line(330, 30, 330, 180, { width: 5, color: col.rose }), line(520, 30, 520, 180, { width: 5, color: col.blue }),
+  text(330, 22, '+', { size: 14, weight: 800, color: col.rose }), text(520, 22, '−', { size: 14, weight: 800, color: col.blue }),
+  ...[50, 80, 110, 140, 170].map(y => arrow(336, y, 512, y, { color: col.gold, width: 1.3 })),
+  text(425, 205, 'uniform: equally spaced, parallel; E = V/d', { size: 10.5 })
+].join(''))
+
+// Electron deflected between plates.
+export const deflection = svg(600, 200, [
+  line(150, 40, 420, 40, { width: 5, color: col.rose }), line(150, 160, 420, 160, { width: 5, color: col.blue }),
+  text(430, 44, '+ plate', { anchor: 'start', size: 11, color: col.rose }), text(430, 164, '− plate', { anchor: 'start', size: 11, color: col.blue }),
+  line(20, 100, 150, 100, { color: col.green, width: 2.2 }), plot(150, 100, 270, 40, x => x * x, 0, 1, 0, 1, { color: col.green }),
+  arrow(420, 60, 560, 25, { color: col.green, width: 2.2 }), text(30, 92, 'electron, speed v', { anchor: 'start', size: 11 }),
+  arrow(285, 128, 285, 98, { color: col.purple, width: 2 }), text(292, 124, 'F = eE (constant)', { anchor: 'start', size: 11, color: col.purple }),
+  text(285, 190, 'along plates: constant v (x = vt)   ·   across: constant a = eE/m (y = ½at²)', { size: 10.5 }), text(470, 20, 'straight line after leaving', { size: 10.5, anchor: 'start' })
+].join(''))
+
+// Equipotentials around a point charge, and V–r / E–r graphs.
+export const equipotentials = svg(600, 230, [
+  ...[30, 50, 75, 105].map((r, i) => circle(115, 115, r, { color: col.blue, dash: '5 4', opacity: 0.9 - i * 0.15 })),
+  ...Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return arrow(115 + 14 * Math.cos(a), 115 + 14 * Math.sin(a), 115 + 108 * Math.cos(a), 115 + 108 * Math.sin(a), { color: col.rose, width: 1, opacity: 0.7 }) }),
+  circle(115, 115, 10, { fill: col.rose, color: col.rose }),
+  text(115, 228, 'dashed = equipotentials, always ⊥ field lines', { size: 10.5 }),
+  axes(330, 110, 240, 90, 'r', 'V'), plot(330, 110, 230, 85, r => 1 / r, 0.6, 5, 0, 1 / 0.6, { color: col.blue }), text(470, 60, 'V ∝ 1/r', { size: 11, color: col.blue, anchor: 'start' }),
+  axes(330, 215, 240, 90, 'r', 'E'), plot(330, 215, 230, 85, r => 1 / (r * r), 0.6, 5, 0, 1 / 0.36, { color: col.gold }), text(470, 175, 'E ∝ 1/r² (falls faster)', { size: 11, color: col.gold, anchor: 'start' })
+].join(''))
