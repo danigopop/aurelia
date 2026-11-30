@@ -332,7 +332,7 @@ export const physicsNuclearLessons: Lesson[] = [
         ['Result', 'Upper limit only', 'An actual value of R'],
         ['Disadvantage', 'Inaccurate', 'Needs very high-energy electrons (an accelerator); the edge of the nucleus is not sharp']
       ]),
-      tryIt(mcq('lnrad-1', N5, 2, 'Why are electrons better than α particles for measuring nuclear radii?', ['Electrons are leptons and are not affected by the strong force', 'Electrons have a larger mass', 'Electrons are positively charged', 'Electrons cannot diffract'], 'Only the well-understood electric force acts.')),
+      tryIt(mcq('lnrr-1', N5, 2, 'Why are electrons better than α particles for measuring nuclear radii?', ['Electrons are leptons and are not affected by the strong force', 'Electrons have a larger mass', 'Electrons are positively charged', 'Electrons cannot diffract'], 'Only the well-understood electric force acts.')),
 
       h('Section 3: R = R₀A^(1/3)'),
       p('Measuring R for many nuclei and plotting against A shows that R increases more slowly than A. The data fit:'),
@@ -368,13 +368,13 @@ export const physicsNuclearLessons: Lesson[] = [
       link('PMT\'s notes on nuclear radius: open them from the Notes tab on this topic.')
     ],
     summary: ['Closest approach: d = Qq/(4πε₀Eₖ), an upper limit (strong force, recoil, finite size)', 'Electron diffraction: leptons, λ ≈ hc/E ~ 10⁻¹⁵ m; first minimum sin θ ≈ 0.61λ/R', 'R = R₀A^(1/3), R₀ ≈ 1.2 fm; ln R vs ln A has gradient 1/3', 'Nuclear radii ~1–8 fm; atoms ~10⁻¹⁰ m', 'V ∝ A, so density is constant ≈ 2.3 × 10¹⁷ kg m⁻³ (R₀ = 1.2 fm)'],
-    checks: [num('lc-nrad-1', N5, 2, 'Using R₀ = 1.2 fm, what is the radius (in fm) of a nucleus with A = 125?', 6.0, 0.05, 'R = 1.2 × 125^(1/3) = 1.2 × 5 = 6.0 fm.', 'fm')],
+    checks: [num('lc-nrr-1', N5, 2, 'Using R₀ = 1.2 fm, what is the radius (in fm) of a nucleus with A = 125?', 6.0, 0.05, 'R = 1.2 × 125^(1/3) = 1.2 × 5 = 6.0 fm.', 'fm')],
     quiz: [
-      mcq('lq-nrad-1', N5, 2, 'A graph of ln R against ln A has gradient…', ['1/3', '3', 'R₀', 'ln R₀'], 'ln R = ln R₀ + (1/3) ln A.'),
-      num('lq-nrad-2', N5, 3, 'Using R₀ = 1.4 fm and nucleon mass 1.66 × 10⁻²⁷ kg, find nuclear density in units of 10¹⁷ kg m⁻³.', 1.44, 0.04, 'ρ = 1.66 × 10⁻²⁷ / ((4/3)π(1.4 × 10⁻¹⁵)³) = 1.44 × 10¹⁷ kg m⁻³.', '× 10¹⁷ kg m⁻³'),
-      mcq('lq-nrad-3', N5, 2, 'Why does α closest approach give only an upper limit for nuclear radius?', ['The α particle stops before reaching the nucleus', 'α particles are leptons', 'The nucleus is negatively charged', 'α particles diffract'], 'It turns back before touching.'),
-      num('lq-nrad-4', N5, 2, 'Nucleus X has A = 27 and radius 3.6 fm. Find the radius (fm) of nucleus Y with A = 216.', 7.2, 0.05, 'Ratio (216/27)^(1/3) = 8^(1/3) = 2, so 7.2 fm.', 'fm'),
-      short('lq-nrad-5', N5, 2, 'Explain what R = R₀A^(1/3) tells us about the arrangement of nucleons.', ['Volume ∝ R³ ∝ A, so each nucleon occupies the same volume', 'Nucleons are closely packed; all nuclei have the same density'], 'Constant density.', 2)
+      mcq('lq-nrr-1', N5, 2, 'A graph of ln R against ln A has gradient…', ['1/3', '3', 'R₀', 'ln R₀'], 'ln R = ln R₀ + (1/3) ln A.'),
+      num('lq-nrr-2', N5, 3, 'Using R₀ = 1.4 fm and nucleon mass 1.66 × 10⁻²⁷ kg, find nuclear density in units of 10¹⁷ kg m⁻³.', 1.44, 0.04, 'ρ = 1.66 × 10⁻²⁷ / ((4/3)π(1.4 × 10⁻¹⁵)³) = 1.44 × 10¹⁷ kg m⁻³.', '× 10¹⁷ kg m⁻³'),
+      mcq('lq-nrr-3', N5, 2, 'Why does α closest approach give only an upper limit for nuclear radius?', ['The α particle stops before reaching the nucleus', 'α particles are leptons', 'The nucleus is negatively charged', 'α particles diffract'], 'It turns back before touching.'),
+      num('lq-nrr-4', N5, 2, 'Nucleus X has A = 27 and radius 3.6 fm. Find the radius (fm) of nucleus Y with A = 216.', 7.2, 0.05, 'Ratio (216/27)^(1/3) = 8^(1/3) = 2, so 7.2 fm.', 'fm'),
+      short('lq-nrr-5', N5, 2, 'Explain what R = R₀A^(1/3) tells us about the arrangement of nucleons.', ['Volume ∝ R³ ∝ A, so each nucleon occupies the same volume', 'Nucleons are closely packed; all nuclei have the same density'], 'Constant density.', 2)
     ]
   },
 
