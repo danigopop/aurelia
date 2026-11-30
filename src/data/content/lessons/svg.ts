@@ -45,3 +45,26 @@ export function grid(x: number, y: number, title: string, cols: string[], rows: 
 }
 export const legend = (x: number, y: number, items: [string, string][]) =>
   items.map(([c, l], i) => `<rect x="${x}" y="${y + i * 18 - 9}" width="11" height="11" rx="2" fill="${c}" fill-opacity=".45"/>` + text(x + 17, y + i * 18, l, { anchor: 'start', size: 10.5 })).join('')
+// Axes with arrowheads and labels. Origin at (x0, y0); positive y goes up the page.
+export const axes = (x0: number, y0: number, w: number, hUp: number, xl: string, yl: string, hDown = 0) =>
+  arrow(x0, y0, x0 + w, y0, { width: 1.3 }) + arrow(x0, y0 + hDown, x0, y0 - hUp, { width: 1.3 }) +
+  text(x0 + w - 2, y0 + 16, xl, { anchor: 'end', size: 11 }) + text(x0 + 6, y0 - hUp + 4, yl, { anchor: 'start', size: 11 })
+// Plot fn over [a, b] into a box: x maps [a,b] → [x0, x0+w]; y maps [lo, hi] → [y0, y0 - h].
+export function plot(x0: number, y0: number, w: number, h: number, fn: (t: number) => number, a: number, b: number, lo: number, hi: number, o: Opt = {}) {
+  const pts: string[] = []
+  for (let i = 0; i <= 120; i++) { const t = a + (b - a) * i / 120; pts.push(`${(x0 + w * (t - a) / (b - a)).toFixed(1)},${(y0 - h * (fn(t) - lo) / (hi - lo)).toFixed(1)}`) }
+  return `<polyline points="${pts.join(' ')}" fill="none" stroke="${o.color ?? col.blue}" stroke-width="${o.width ?? 2.2}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}/>`
+}
+export const circle = (cx: number, cy: number, r: number, o: Opt & { fill?: string } = {}) =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${o.fill ?? 'none'}" stroke="${o.color ?? 'currentColor'}" stroke-width="${o.width ?? 1.5}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.opacity ? ` stroke-opacity="${o.opacity}"` : ''}/>`
+export const path = (d: string, o: Opt & { fill?: string } = {}) =>
+  `<path d="${d}" fill="${o.fill ?? 'none'}" stroke="${o.color ?? 'currentColor'}" stroke-width="${o.width ?? 1.6}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.opacity ? ` fill-opacity="${o.opacity}"` : ''}/>`
+// Field into / out of the page.
+export const dotGrid = (x: number, y: number, cols: number, rows: number, gap: number, out = true, color = col.blue) => {
+  let s = ''
+  for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+    const cx = x + i * gap, cy = y + j * gap
+    s += out ? circle(cx, cy, 2, { fill: color, color, width: 1 }) : line(cx - 3, cy - 3, cx + 3, cy + 3, { color, width: 1.3 }) + line(cx - 3, cy + 3, cx + 3, cy - 3, { color, width: 1.3 })
+  }
+  return s
+}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Brain, Info, Send, Square, Trash2, Drama } from 'lucide-react'
 import { tutors, tutorById, modeInstructions, type TutorId } from '../data/tutors'
+import { board } from '../lib/marking'
 import { subjectById, topicById, allTopics, type SubjectId } from '../data/subjects'
 import { statusLabels, useStore, type AppState, type ChatMessage } from '../state/store'
 import { askAi, detectProvider, providerLabel, type AiProvider } from '../lib/ai'
@@ -62,7 +63,8 @@ export function TutorsPage() {
     const history = [...chat, userMsg]
     store.update(s => ({ ...s, chats: { ...s.chats, [tutor.id]: history } }))
     const ctrl = new AbortController(); abort.current = ctrl
-    const system = `${tutor.system}\n\n${contextFor(tutor.id, state, topicId, mode)}`
+    const marking = tutor.id === 'stageseat' ? '' : `\n\nWhen she asks you to mark an answer, mark it as an examiner for ${board[tutor.id as SubjectId]}\nQuote the specification wording where it matters, give a mark out of the total, and finish with an examiner-report style tip.`
+    const system = `${tutor.system}\n\n${contextFor(tutor.id, state, topicId, mode)}${marking}`
     try {
       const reply = await askAi(system, history.slice(-20).map(m => ({ role: m.role, content: m.content })), state.aiKey, t => setStreaming(t), ctrl.signal)
       store.update(s => ({ ...s, chats: { ...s.chats, [tutor.id]: [...history, { role: 'assistant', content: reply, at: new Date().toISOString() }] } }))

@@ -706,3 +706,23 @@ a.activity-row:hover span{color:var(--text)}
 @media(max-width:800px){.nav-toggle{display:none}.app.nav-hidden .sidebar{display:flex}}
 .main{overflow-x:clip}
 .brand-logo{flex-shrink:0;display:block;filter:drop-shadow(0 0 14px rgba(210,180,133,.18))}
+/* Lesson contents: in the side column on wide screens, at the top of the lesson on iPad/phone */
+.contents-inline{display:none}
+.contents-inline summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}
+.contents-inline summary::-webkit-details-marker{display:none}
+.contents-inline summary::after{content:'▾';margin-left:auto;opacity:.6}
+.contents-inline[open] summary::after{content:'▴'}
+.contents-inline ol{margin:10px 0 0 18px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+@media(max-width:1050px){.contents-inline{display:block}.contents-side{display:none}}
+/* Keep headings clear of the sticky top bar when jumping to them */
+.lesson-h{scroll-margin-top:80px}
+/* iPhone/iPad home-screen app: keep the top bar below the status bar (time, battery) */
+.topbar{padding-top:env(safe-area-inset-top);height:calc(65px + env(safe-area-inset-top))}
+.sidebar{padding-top:calc(25px + env(safe-area-inset-top))}
+.content{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+@media(max-width:800px){.topbar{height:calc(58px + env(safe-area-inset-top))}}
+.ai-marker{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ai-marker>.ghost-button{align-self:flex-start}
+.ai-mark-out{padding:10px 12px;border-radius:9px;border:1px solid rgba(216,183,121,.35);background:rgba(216,183,121,.06)}
+.ai-mark-out pre{white-space:pre-wrap;font:inherit;font-size:12.5px;line-height:1.6;margin:6px 0}
+.exam-answer{width:100%;min-height:90px}

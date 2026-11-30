@@ -5,6 +5,7 @@ import { topicById } from '../data/subjects'
 import { mistakeLabels, uid, useStore, type MistakeKind } from '../state/store'
 import { seededShuffle } from '../lib/util'
 import { Rich } from './Rich'
+import { AiMarker } from './AiMarker'
 
 interface Props {
   q: Question
@@ -91,6 +92,7 @@ export function QuestionCard({ q, source, index, onAnswered, showTopic }: Props)
                 <label key={i} className="ms-point"><input type="checkbox" checked={!!ticks[i]} onChange={e => { const t = [...ticks]; t[i] = e.target.checked; setTicks(t) }} /> <Rich text={m} /></label>
               ))}
               <button className="primary-button inline" onClick={selfMark}>Save my mark ({ticks.filter(Boolean).length}/{q.markScheme.length})</button>
+              {lookup && <AiMarker req={{ subject: lookup.subject.id, specRef: lookup.topic.ref, topic: lookup.topic.title, question: q.prompt, marks: q.marks ?? q.markScheme.length, markScheme: q.markScheme, answer: text }} />}
             </div>
           )}
         </>

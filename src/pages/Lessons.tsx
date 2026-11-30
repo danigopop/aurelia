@@ -7,6 +7,7 @@ import { subjects, subjectById, topicById, type SubjectId } from '../data/subjec
 import { useStore, type Grade } from '../state/store'
 import { Rich } from '../components/Rich'
 import { QuestionCard } from '../components/QuestionCard'
+import { AiMarker } from '../components/AiMarker'
 import { SubjectIcon } from '../components/SubjectIcon'
 import { videosForTopic } from '../lib/videos'
 import { questionsByTopic } from '../data/content/questions'
@@ -58,14 +59,16 @@ const stretchOpen = (g?: Grade) => g === 'A*' || g === 'A'
 const recapOpen = (g?: Grade) => !!g && !['A*', 'A'].includes(g)
 const slug = (t: string) => 'h-' + t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
-function ExamBlock({ b }: { b: Extract<LessonBlock, { type: 'exam' }> }) {
+function ExamBlock({ b, ctx }: { b: Extract<LessonBlock, { type: 'exam' }>; ctx?: { subject: SubjectId; specRef: string; topic: string } }) {
   const [show, setShow] = useState(false)
+  const [answer, setAnswer] = useState('')
   const [ticks, setTicks] = useState<boolean[]>([])
   const got = ticks.filter(Boolean).length
   return (
     <div className="exam-block">
       <div className="section-kicker">EXAM-STYLE QUESTION · {b.marks} MARK{b.marks === 1 ? '' : 'S'}</div>
       <Rich as="div" text={b.question} />
+      <textarea className="notes-area exam-answer" value={answer} onChange={e => setAnswer(e.target.value)} placeholder="Write your answer here (optional), or on paper." aria-label="Your answer" />
       {!show ? <button className="ghost-button" onClick={() => setShow(true)}>I've written my answer: show the mark scheme</button> : (
         <div className="mark-scheme">
           <div className="section-kicker">MARK SCHEME · TICK WHAT YOU GOT</div>
@@ -73,6 +76,7 @@ function ExamBlock({ b }: { b: Extract<LessonBlock, { type: 'exam' }> }) {
             <label key={i} className="ms-line"><input type="checkbox" checked={!!ticks[i]} onChange={e => { const t = [...ticks]; t[i] = e.target.checked; setTicks(t) }} /><Rich text={m} /></label>
           ))}
           <div className="muted-copy small">You've ticked {got} of {b.markScheme.length} marking points.</div>
+          {ctx && answer.trim() && <AiMarker req={{ ...ctx, question: b.question, marks: b.marks, markScheme: b.markScheme, answer }} />}
           {b.solution && <details className="exam-solution"><summary>Full worked solution</summary><ol className="steps">{b.solution.map((st, i) => <li key={i}><Rich text={st} /></li>)}</ol></details>}
           {b.tip && <div className="callout tip"><Lightbulb size={15} /><span><strong>Examiner tip: </strong><Rich text={b.tip} /></span></div>}
         </div>
@@ -131,12 +135,13 @@ function WrapUpQuiz({ qs }: { qs: Question[] }) {
   )
 }
 
-function Block({ b, target }: { b: LessonBlock; target?: Grade }) {
+type Ctx = { subject: SubjectId; specRef: string; topic: string }
+function Block({ b, target, ctx }: { b: LessonBlock; target?: Grade; ctx?: Ctx }) {
   const [shown, setShown] = useState(0)
   switch (b.type) {
     case 'heading': return <h2 className="lesson-h" id={slug(b.text)}>{b.text}</h2>
     case 'try': return <div className="try-block"><div className="section-kicker">YOUR TURN</div><QuestionCard q={b.q} source="lesson" /></div>
-    case 'exam': return <ExamBlock b={b} />
+    case 'exam': return <ExamBlock b={b} ctx={ctx} />
     case 'prior': return <PriorBlock b={b} />
     case 'exercise': return <ExerciseBlock b={b} />
     case 'note': { const [label, Icon] = noteMeta[b.kind]; return <div className={`callout note-${b.kind}`}><Icon size={15} /><span><strong>{label}: </strong><Rich text={b.text} /></span></div> }
@@ -149,7 +154,7 @@ function Block({ b, target }: { b: LessonBlock; target?: Grade }) {
       return (
         <details className={`lesson-fold ${b.type}`} open={isStretch ? stretchOpen(target) : recapOpen(target)}>
           <summary><span className="fold-tag">{isStretch ? <><Sparkles size={12} /> Stretch · A/A*</> : <><RotateCcw size={12} /> Quick recap</>}</span> {b.title}</summary>
-          <div className="fold-body">{b.blocks.map((x, i) => <Block key={i} b={x} target={target} />)}</div>
+          <div className="fold-body">{b.blocks.map((x, i) => <Block key={i} b={x} target={target} ctx={ctx} />)}</div>
         </details>
       )
     }
@@ -210,7 +215,13 @@ export function LessonView() {
           {(l.blocks.some(b => b.type === 'stretch' || b.type === 'recap')) && (
             <div className="info-note">{target ? (stretchOpen(target) ? `Your ${s.short} target is ${target}, so the stretch sections are open and the recaps are folded away.` : `Your ${s.short} target is ${target}, so the quick recaps are open. Stretch sections are there if you want them.`) : <>Set a target grade in <Link to="/settings">Settings</Link> and Aurelia will open the stretch or recap sections that suit it.</>}</div>
           )}
-          <section className="panel">{l.blocks.map((b, i) => <Block key={i} b={b} target={target} />)}</section>
+          {headings.length > 2 && (
+            <details className="panel lesson-contents contents-inline">
+              <summary><span className="section-kicker">IN THIS LESSON</span> <strong>Contents ({headings.length} sections)</strong></summary>
+              <ol>{headings.map(h => <li key={h.text}><a href={`#${slug(h.text)}`} onClick={e => { e.preventDefault(); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false; document.getElementById(slug(h.text))?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>{h.text}</a></li>)}</ol>
+            </details>
+          )}
+          <section className="panel">{l.blocks.map((b, i) => <Block key={i} b={b} target={target} ctx={{ subject: s.id, specRef: t.topic.ref, topic: t.topic.title }} />)}</section>
           <section className="panel">
             <div className="panel-heading"><div><div className="section-kicker">KEY POINTS</div><h2>Summary</h2></div></div>
             <ul className="summary-list">{l.summary.map(x => <li key={x}><Rich text={x} /></li>)}</ul>
@@ -219,7 +230,7 @@ export function LessonView() {
         </article>
         <aside className="topic-side">
           {headings.length > 2 && (
-            <section className="panel lesson-contents">
+            <section className="panel lesson-contents contents-side">
               <div className="panel-heading"><div><div className="section-kicker">IN THIS LESSON</div><h2>Contents</h2></div></div>
               <ol>{headings.map(h => <li key={h.text}><a href={`#${slug(h.text)}`} onClick={e => { e.preventDefault(); document.getElementById(slug(h.text))?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}>{h.text}</a></li>)}</ol>
             </section>
