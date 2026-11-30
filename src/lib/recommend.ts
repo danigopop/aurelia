@@ -39,7 +39,7 @@ const methods: Record<Energy, Partial<Record<TopicStatus, [string, number]>>> = 
 const statusReason: Record<TopicStatus, string> = {
   revisit: 'You marked this as needs revisiting',
   learning: "You're currently learning this",
-  practising: "You're practising this",
+  practising: "You've learnt this but it isn't solid yet",
   confident: "You're confident here, so keep it exam-sharp",
   'not-started': 'Next unstarted topic in spec order'
 }

@@ -43,5 +43,6 @@ export function overallStats(state: AppState) {
   const total = per.reduce((n, s) => n + s.total, 0)
   const covered = per.reduce((n, s) => n + s.covered, 0)
   const confident = per.reduce((n, s) => n + s.confident, 0)
-  return { total, covered, confident, coveragePct: total ? Math.round((covered / total) * 100) : 0 }
+  const gettingThere = per.reduce((n, s) => n + s.counts.practising, 0)
+  return { total, covered, confident, gettingThere, coveragePct: total ? Math.round((covered / total) * 100) : 0, confidentPct: total ? Math.round((confident / total) * 100) : 0 }
 }

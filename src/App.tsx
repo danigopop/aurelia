@@ -1,3 +1,4 @@
+import { SkeletonPage } from './pages/Skeleton'
 import { HashRouter, Navigate, Route, Routes, useSearchParams } from 'react-router-dom'
 import { StoreProvider } from './state/store'
 import { Layout } from './components/Layout'
@@ -43,6 +44,7 @@ export default function App() {
             <Route path="planner" element={<PlannerPage />} />
             <Route path="progress" element={<ProgressPage />} />
             <Route path="nea" element={<NeaPage />} />
+            <Route path="skeleton" element={<SkeletonPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="*" element={<NotFound />} />
           </Route>

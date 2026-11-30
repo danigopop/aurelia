@@ -9,7 +9,7 @@ export type Grade = 'A*' | 'A' | 'B' | 'C' | 'D' | 'E'
 export const statusLabels: Record<TopicStatus, string> = {
   'not-started': 'Not started',
   learning: 'Learning',
-  practising: 'Practising',
+  practising: 'Getting there', // learnt it, not confident yet (key kept so saved progress still works)
   confident: 'Confident',
   revisit: 'Needs revisiting'
 }
@@ -80,6 +80,7 @@ export interface AppState {
   gizmo: { id: string; title: string; url: string; subject?: SubjectId }[]
   reduceMotion: boolean
   showOtherOptions: boolean
+  skeleton?: { done: string[] }
 }
 
 const KEY = 'aurelia-state-v1'

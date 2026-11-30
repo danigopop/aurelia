@@ -38,7 +38,7 @@ export function TutorsPage() {
   const tutorId = ((params.get('tutor') ?? params.get('subject')) as TutorId) || 'maths'
   const tutor = tutorById[tutorId] ?? tutors[0]
   const topicId = params.get('topic')
-  const [mode, setMode] = useState(tutor.modes[0].id)
+  const [mode, setMode] = useState(tutor.modes.find(m => m.id === params.get('mode'))?.id ?? tutor.modes[0].id)
   const [input, setInput] = useState('')
   const [streaming, setStreaming] = useState('')
   const [busy, setBusy] = useState(false)
@@ -49,7 +49,7 @@ export function TutorsPage() {
   const chat: ChatMessage[] = state.chats[tutor.id] ?? []
   const topic = topicId ? topicById[topicId] : undefined
 
-  useEffect(() => { setMode(tutor.modes[0].id); setError('') }, [tutor.id]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const want = params.get('mode'); setMode(tutor.modes.find(m => m.id === want)?.id ?? tutor.modes[0].id); setError('') }, [tutor.id]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { let live = true; detectProvider(state.aiKey).then(p => live && setProvider(p)); return () => { live = false } }, [state.aiKey])
   useEffect(() => { endRef.current?.scrollIntoView({ block: 'nearest' }) }, [chat.length, streaming])
 

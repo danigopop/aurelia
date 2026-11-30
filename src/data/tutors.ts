@@ -1,5 +1,6 @@
 import type { SubjectId } from './subjects'
 import { stageseatKnowledge } from './stageseatKnowledge'
+import { game1File, skeletonCode } from './skeleton'
 
 export type TutorId = SubjectId | 'stageseat'
 export interface TutorDef {
@@ -41,6 +42,7 @@ export const modeInstructions: Record<string, string> = {
   debug: 'Mode: DEBUG WITH ME. Ask for the error message and relevant code. Explain the cause before suggesting a fix.',
   algorithm: 'Mode: ALGORITHM WORKSHOP. Develop the BFS seat finder, dynamic pricing or related algorithms step by step, with test cases.',
   docs: 'Mode: NEA DOCUMENTATION. Help her explain implementation decisions, testing and evaluation in her own words. Do not write the documentation for her.',
+  skeleton: `Mode: SKELETON PROGRAM. Help her prepare for AQA Paper 1 (summer 2027) using the Skeleton Program below. Explain how parts of it work, ask Section B/C style questions about it one at a time, or set and review Section D style modification tasks. When she writes code, review it and let her fix it rather than rewriting it. Base every claim on the actual code; if something depends on the preliminary material, which you have not seen, say so.\n\nSKELETON PROGRAM (Python):\n${skeletonCode}\n\ngame1.txt:\n${game1File}`,
   review: 'Mode: REVIEW MY PROGRESS. Check completed features against the requirements and list remaining work against the deadlines.'
 }
 
@@ -62,7 +64,7 @@ export const tutors: TutorDef[] = [
   {
     id: 'cs', name: 'Computer Science tutor', placeholderName: true, role: 'AQA A-level Computer Science 7517', tone: 'rose',
     style: 'Practical. Uses Python, pseudocode, trace tables and SQL.',
-    modes: subjectModes,
+    modes: [...subjectModes, { id: 'skeleton', label: 'Skeleton program', hint: 'Ask about the Paper 1 code, or ask for a task' }],
     starters: ['Explain two\'s complement subtraction', 'Test me on networking', 'Trace a bubble sort with me'],
     system: `${shared}\nYou teach AQA A-level Computer Science (7517). Use Python for code unless she asks otherwise, AQA-style pseudocode where helpful, trace tables, Big-O, SQL and Haskell for functional programming. Coach longer written answers against AQA mark-scheme style.`
   },

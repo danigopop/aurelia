@@ -733,3 +733,50 @@ a.activity-row:hover span{color:var(--text)}
 .pdf-link-setup{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
 .setup-steps{padding-left:18px;line-height:1.7}
 @media (max-width:600px){.link-import-row{flex-wrap:wrap}.link-import-row button{width:100%}}
+
+.hero-rings{display:flex;gap:12px;align-items:center}
+.confidence-ring .ring-conf{stroke:var(--accent);stroke-linecap:round;transition:stroke-dasharray .6s ease}
+.confidence-ring .ring-there{stroke:var(--purple);transition:stroke-dasharray .6s ease,stroke-dashoffset .6s ease}
+.confidence-ring{color:inherit;text-decoration:none}
+/* Skeleton program */
+.skel-tabs{margin:0 0 16px;flex-wrap:wrap}
+.skel-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+.skel-wide{grid-column:1/-1}
+.skel-prose p,.skel-prose li{line-height:1.65}
+.skel-list{padding-left:18px;line-height:1.65}.skel-list li{margin:4px 0}
+.skel-gap{margin-top:16px}
+.skel-code-layout{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.skel-notes{position:sticky;top:80px}
+.skel-note{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}.skel-note p{line-height:1.6;margin:6px 0 0}
+.skel-code-panel{padding:0;overflow:hidden}
+.skel-code{margin:0;max-height:76vh;overflow:auto;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:#141118;color:#e9e3ee;padding:10px 0}
+.skel-line{display:flex;padding:0 14px 0 0;white-space:pre}
+.skel-line.has-note{cursor:pointer;box-shadow:inset 3px 0 0 #d8b77966}
+.skel-line.hl{background:#d8b7791f;box-shadow:inset 3px 0 0 #d8b779}
+.skel-line .ln,.skel-file .ln{width:42px;flex-shrink:0;text-align:right;padding-right:12px;color:#ffffff4d;user-select:none}
+.skel-line code{font:inherit;background:none;border:0;padding:0}
+.tk-k{color:#c9a3e8}.tk-s{color:#9fd3a8}.tk-c{color:#8a8296;font-style:italic}.tk-n{color:#e8b97a}.tk-t{color:#8fb8e3}
+.skel-file{font-size:12.5px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.skel-file-row{display:grid;grid-template-columns:42px minmax(150px,auto) 1fr;gap:12px;align-items:center;padding:5px 12px 5px 0;border-bottom:1px solid var(--border)}
+.skel-file-row:last-child{border-bottom:0}
+.skel-file-row code{font-family:ui-monospace,Menlo,monospace}
+.skel-board{display:grid;gap:6px;max-width:440px;margin:6px 0 12px}
+.skel-pile{aspect-ratio:1;border:1px solid var(--border);border-radius:10px;background:var(--panel2);display:grid;place-items:center;align-content:center;gap:2px;color:var(--text);transition:transform .12s,border-color .12s}
+.skel-pile strong{font:700 17px Manrope}.skel-pile span{font-size:10px;color:var(--accent)}
+.skel-pile:hover{border-color:var(--accent)}.skel-pile.on{border-color:var(--accent);background:rgba(216,183,121,.16);transform:scale(.96)}
+.skel-pile.empty{opacity:.45}
+.skel-axis{display:grid;place-items:center;font-size:11px;color:var(--faint)}
+.skel-log{font:12.5px/1.6 ui-monospace,Menlo,monospace;background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-height:64px}
+.skel-questions{padding-left:20px}.skel-questions li{margin:0 0 14px}.skel-questions p{margin:0 0 6px;line-height:1.6}
+.skel-tasks{display:grid;gap:12px}
+.skel-task{border:1px solid var(--border);border-radius:12px;padding:12px 14px}.skel-task.done{border-color:rgba(216,183,121,.5)}
+.skel-task p{line-height:1.6;margin:8px 0}
+.skel-task-head{display:flex;align-items:center;gap:10px}.skel-task-head .q-diff{margin-left:auto}
+.skel-check{width:20px;height:20px;border-radius:6px;border:1px solid var(--border);background:transparent;display:grid;place-items:center;flex-shrink:0}
+.skel-check.on{background:var(--accent);border-color:var(--accent);color:#1b1720}
+@media (max-width:1050px){.skel-grid,.skel-code-layout{grid-template-columns:1fr}.skel-notes{position:static}}
+@media (max-width:600px){.skel-file-row{grid-template-columns:30px 1fr;}.skel-file-row .muted-copy{grid-column:2}.skel-code{font-size:11px}}
+.skel-prose{font-size:14px}.skel-prose p{margin:0 0 10px}.skel-prose ul{padding-left:18px}
+.skel-board{max-width:340px}.skel-pile strong{font-size:15px}
+.skel-note p{font-size:13.5px}
+.skel-log{font-size:12px}

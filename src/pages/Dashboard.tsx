@@ -42,6 +42,9 @@ export function Dashboard() {
   const todayKey = now.toDateString()
   const todaysSubjects = new Set(state.activity.filter(a => a.subject && a.kind !== 'opened' && new Date(a.at).toDateString() === todayKey).map(a => a.subject))
   const ringOffset = 264 - (264 * overall.coveragePct) / 100
+  const C = 263.9
+  const confLen = overall.total ? (C * overall.confident) / overall.total : 0
+  const thereLen = overall.total ? (C * overall.gettingThere) / overall.total : 0
   const recs = suggestions(state, state.energy, now)
   const upcoming = exams.filter(e => daysUntil(e.iso, now) >= 0)
   const shownExams = showAllExams ? exams : upcoming.slice(0, 4)
@@ -86,11 +89,20 @@ export function Dashboard() {
             <div>
               <div className="hero-number">{todaysSubjects.size}<span> / 3</span></div>
               <div className="hero-label">subjects worked on today</div>
-              <div className="hero-sub">{overall.covered} of {overall.total} spec topics started · {overall.confident} confident</div>
+              <div className="hero-sub">{overall.covered} of {overall.total} spec topics started · {overall.confident} confident · {overall.gettingThere} getting there</div>
             </div>
+            <div className="hero-rings">
             <div className="progress-ring" role="img" aria-label={`${overall.coveragePct}% of specification topics started`}>
               <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" /><circle className="ring-progress" cx="50" cy="50" r="42" style={{ strokeDashoffset: ringOffset }} /></svg>
               <div><strong>{overall.coveragePct}%</strong><span>spec started</span></div>
+            </div>
+            <Link to="/progress" className="progress-ring confidence-ring" role="img" aria-label={`${overall.confident} topics confident and ${overall.gettingThere} getting there, out of ${overall.total}`} title={`Confident ${overall.confident} · Getting there ${overall.gettingThere} · of ${overall.total} topics`}>
+              <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" />
+                {thereLen > 0 && <circle className="ring-there" cx="50" cy="50" r="42" style={{ strokeDasharray: `${thereLen} ${C}`, strokeDashoffset: -confLen }} />}
+                {confLen > 0 && <circle className="ring-conf" cx="50" cy="50" r="42" style={{ strokeDasharray: `${confLen} ${C}` }} />}
+              </svg>
+              <div><strong>{overall.confidentPct}%</strong><span>confident</span></div>
+            </Link>
             </div>
           </div>
           <div className="hero-divider" />
