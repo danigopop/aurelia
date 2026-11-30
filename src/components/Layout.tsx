@@ -1,3 +1,4 @@
+declare const __BUILD__: string
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { CalendarDays, Check, ChevronDown, ChevronRight, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sparkles, Sun, X } from 'lucide-react'
@@ -167,7 +168,7 @@ export function Layout() {
         </header>
         <div className="content" id="main-content">
           <Outlet />
-          <footer className="footer"><span>✦</span> Aurelia <i>·</i> Your learning. Your pace. <span className="footer-right">v0.3 · all stages</span></footer>
+          <footer className="footer"><span>✦</span> Aurelia <i>·</i> Your learning. Your pace. <span className="footer-right">Updated {__BUILD__}</span></footer>
         </div>
       </main>
       {toast && <div className="toast" role="status"><Check size={16} />{toast}</div>}

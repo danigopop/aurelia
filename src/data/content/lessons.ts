@@ -5,6 +5,7 @@ import { physicsFieldLessons2 } from './lessons/physicsFields2'
 import { physicsAstroLessons } from './lessons/physicsAstro'
 import { mathsRevisionLessons } from './lessons/mathsRevision'
 import { mathsParametricLessons } from './lessons/mathsParametric'
+import { csCoreLessons } from './lessons/csCore'
 
 // Aurelia's own written lessons. Each is aligned to a spec reference via topicId.
 // More lessons are added over time; topics without one show their videos and practice instead.
@@ -244,6 +245,6 @@ const coreLessons: Lesson[] = [
 ]
 
 // Deep lessons first in each subject, by spec order of what's being taught now.
-export const lessons: Lesson[] = [...csDatabaseLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsRevisionLessons, ...coreLessons]
+export const lessons: Lesson[] = [...csDatabaseLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsRevisionLessons, ...csCoreLessons, ...coreLessons.filter(l => !csCoreLessons.some(c => c.id === l.id))]
 
 export const lessonsByTopic: Record<string, Lesson[]> = lessons.reduce((m, l) => { (m[l.topicId] ??= []).push(l); return m }, {} as Record<string, Lesson[]>)

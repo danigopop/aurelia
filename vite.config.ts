@@ -8,6 +8,9 @@ export default defineConfig(({ mode }) => ({
   base: './',
   worker: { format: 'es' },
   plugins: mode === 'single' ? [react(), viteSingleFile()] : [react()],
-  define: mode === 'single' ? { 'import.meta.env.VITE_SINGLEFILE': '"1"' } : {},
+  define: {
+    __BUILD__: JSON.stringify(new Date().toLocaleString('en-GB', { timeZone: 'Europe/London', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })),
+    ...(mode === 'single' ? { 'import.meta.env.VITE_SINGLEFILE': '"1"' } : {})
+  },
   build: mode === 'single' ? { outDir: 'dist-single', copyPublicDir: false } : {}
 }))
