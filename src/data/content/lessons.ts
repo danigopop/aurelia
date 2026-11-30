@@ -14,6 +14,8 @@ import { mathsHypY2Lessons } from './lessons/mathsHypY2'
 import { csCoreLessons } from './lessons/csCore'
 import { physicsCoreLessons } from './lessons/physicsCore'
 import { mathsCoreLessons } from './lessons/mathsCore'
+import { csNetworkLessons1 } from './lessons/csNetworking'
+import { csNetworkLessons2 } from './lessons/csNetworking2'
 
 // Aurelia's own written lessons. Each is aligned to a spec reference via topicId.
 // More lessons are added over time; topics without one show their videos and practice instead.
@@ -253,6 +255,6 @@ const coreLessons: Lesson[] = [
 ]
 
 // Deep lessons first in each subject, by spec order of what's being taught now.
-export const lessons: Lesson[] = [...csDatabaseLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons, ...mathsRevisionLessons.filter(l => ![...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons].some(c => c.id === l.id)), ...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons, ...mathsForcesLessons, ...coreLessons.filter(l => ![...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons].some(c => c.id === l.id))]
+export const lessons: Lesson[] = [...csDatabaseLessons, ...csNetworkLessons1, ...csNetworkLessons2, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons, ...mathsRevisionLessons.filter(l => ![...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons].some(c => c.id === l.id)), ...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons, ...mathsForcesLessons, ...coreLessons.filter(l => ![...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons].some(c => c.id === l.id))]
 
 export const lessonsByTopic: Record<string, Lesson[]> = lessons.reduce((m, l) => { (m[l.topicId] ??= []).push(l); return m }, {} as Record<string, Lesson[]>)
