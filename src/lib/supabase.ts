@@ -34,17 +34,25 @@ export async function connectSb(urlIn: string, keyIn: string, email: string, pas
 
 type Snap = { id: string; exists: boolean; data(): Record<string, unknown> | undefined }
 
-export function supabaseCollection(onError: () => void) {
-  let cfg = readSbConfig()
-  if (!cfg) return null
-  async function token(): Promise<string> {
-    if (!cfg) throw new Error('not connected')
-    if (cfg.access && (cfg.exp ?? 0) > Date.now() + 60_000) return cfg.access
-    const a = await auth(cfg.url, cfg.key, 'refresh_token', { refresh_token: cfg.refresh })
-    cfg = { ...cfg, refresh: a.refresh_token, access: a.access_token, exp: Date.now() + a.expires_in * 1000 }
-    writeSbConfig(cfg)
-    return a.access_token
+// One shared, de-duplicated token refresh. Supabase rotates refresh tokens, so every caller must read the
+// latest config from storage rather than holding its own copy.
+let refreshing: Promise<string> | null = null
+export async function sbToken(): Promise<string> {
+  const c = readSbConfig()
+  if (!c) throw new Error('not connected')
+  if (c.access && (c.exp ?? 0) > Date.now() + 60_000) return c.access
+  if (!refreshing) {
+    refreshing = auth(c.url, c.key, 'refresh_token', { refresh_token: c.refresh })
+      .then(a => { writeSbConfig({ ...c, refresh: a.refresh_token, access: a.access_token, exp: Date.now() + a.expires_in * 1000 }); return a.access_token })
+      .finally(() => { refreshing = null })
   }
+  return refreshing
+}
+
+export function supabaseCollection(onError: () => void) {
+  const cfg = readSbConfig()
+  if (!cfg) return null
+  const token = sbToken
   async function rest(path: string, init: RequestInit = {}) {
     const t = await token()
     const r = await fetch(`${cfg!.url}/rest/v1/${path}`, { ...init, headers: { apikey: cfg!.key, Authorization: `Bearer ${t}`, 'Content-Type': 'application/json', ...(init.headers ?? {}) } })

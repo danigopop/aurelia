@@ -1,11 +1,12 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ExternalLink, FilePlus2, FileText, Plus, Trash2 } from 'lucide-react'
+import { ExternalLink, FilePlus2, FileText, Link2, Plus, Trash2 } from 'lucide-react'
 import { exams } from '../data/exams'
 import { subjects, subjectById, type SubjectId } from '../data/subjects'
 import { officialLinks, pmtLinks } from '../data/content/resources'
 import { uid, useStore, type PaperRecord } from '../state/store'
 import { idb } from '../lib/idb'
+import { fetchPdf } from '../lib/fetchPdf'
 import { countdownLabel, daysUntil, parseLocal, useNow } from '../lib/time'
 import { SubjectIcon } from '../components/SubjectIcon'
 import { PaperViewer } from '../components/PaperViewer'
@@ -48,6 +49,29 @@ export function ExamCentrePage() {
     setBusy(false)
     if (fileInput.current) fileInput.current.value = ''
   }
+  const [link, setLink] = useState('')
+  const [linkBusy, setLinkBusy] = useState(false)
+  const [linkErr, setLinkErr] = useState('')
+  const addLink = async () => {
+    const lines = link.split(/\s+/).filter(Boolean)
+    if (!lines.length) return
+    setLinkBusy(true); setLinkErr('')
+    const added: PaperRecord[] = [], failed: string[] = []
+    for (const l of lines) {
+      try {
+        const { blob, name } = await fetchPdf(l)
+        const id = uid()
+        await idb.put('files', id, blob)
+        added.push({ id, name, subject: guessSubject(name + ' ' + l), added: new Date().toISOString(), bytes: blob.size })
+      } catch (e) { failed.push(l); setLinkErr(e instanceof Error ? e.message : String(e)) }
+    }
+    if (added.length) {
+      store.update(s => ({ ...s, papers: [...added, ...s.papers] }))
+      store.notify(`Added ${added.length} paper${added.length === 1 ? '' : 's'}`)
+    }
+    setLink(failed.join('\n'))
+    setLinkBusy(false)
+  }
   const remove = async (p: PaperRecord) => {
     store.update(s => ({ ...s, papers: s.papers.filter(x => x.id !== p.id) }))
     await idb.del('files', p.id).catch(() => undefined)
@@ -68,7 +92,7 @@ export function ExamCentrePage() {
       <section className="page-head">
         <div className="eyebrow"><span className="eyebrow-line" /> PAPERS · APPLE PENCIL · RESULTS</div>
         <h1>Exam centre<span className="greeting-dot">.</span></h1>
-        <p className="welcome-sub wide">Add papers you've downloaded from the official sites, write on them with Apple Pencil, then log your marks. Papers stay private on this device; Aurelia never uploads or shares them.</p>
+        <p className="welcome-sub wide">Add papers you've downloaded, or paste a link to one, write on them with Apple Pencil, then log your marks. Papers stay private on this device; Aurelia never uploads or shares them.</p>
       </section>
 
       <section className="panel">
@@ -76,6 +100,14 @@ export function ExamCentrePage() {
           <div><div className="section-kicker">YOUR PAPERS · {mb.toFixed(1)} MB ON THIS DEVICE</div><h2>{state.papers.length ? `${state.papers.length} paper${state.papers.length === 1 ? '' : 's'}` : 'No papers yet'}</h2></div>
           <button className="primary-button" onClick={() => fileInput.current?.click()} disabled={busy}><FilePlus2 size={14} /> {busy ? 'Adding…' : 'Add papers'}</button>
           <input ref={fileInput} type="file" accept="application/pdf,.pdf" multiple hidden onChange={e => addFiles(e.target.files)} />
+        </div>
+        <div className="link-import">
+          <div className="link-import-row">
+            <Link2 size={14} aria-hidden />
+            <textarea rows={1} value={link} onChange={e => setLink(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); addLink() } }} placeholder="Or paste a link to a PDF (one per line for several)" aria-label="PDF link" disabled={linkBusy} />
+            <button className="ghost-button" onClick={addLink} disabled={linkBusy || !link.trim()}>{linkBusy ? 'Downloading…' : 'Add from link'}</button>
+          </div>
+          {linkErr && <p className="muted-copy small link-import-err">{linkErr}</p>}
         </div>
         {state.papers.length > 0 && <div className="segmented small">{[['', 'All'], ...subjects.map(s => [s.id, s.short])].map(([id, l]) => <button key={id} className={filter === id ? 'on' : ''} onClick={() => setFilter(id as SubjectId | '')}>{l}</button>)}</div>}
         {papers.length ? (
@@ -95,7 +127,7 @@ export function ExamCentrePage() {
           </div>
         ) : (
           <div className="how-to">
-            <p className="muted-copy"><strong>How to add papers on iPad:</strong> open a paper from the links below, tap Share, then Save to Files (an iCloud Drive folder works on both your iPad and phone). Then tap <em>Add papers</em> and select as many PDFs as you like at once.</p>
+            <p className="muted-copy"><strong>How to add papers on iPad:</strong> open a paper from the links below, tap Share, then Save to Files (an iCloud Drive folder works on both your iPad and phone). Then tap <em>Add papers</em> and select as many PDFs as you like at once. Or long-press a PDF link, copy it, and paste it in the box above.</p>
           </div>
         )}
       </section>

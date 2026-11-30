@@ -1,4 +1,5 @@
-import { SETUP_SQL, connectSb, disconnectSb, readSbConfig } from '../lib/supabase'
+import { SETUP_SQL, connectSb, disconnectSb, readSbConfig, sbToken } from '../lib/supabase'
+import { PROXY_CODE, PROXY_NAME } from '../lib/fetchPdf'
 import { useState } from 'react'
 import { subjects } from '../data/subjects'
 import { terms } from '../data/timetable'
@@ -133,6 +134,7 @@ function SupabaseSync() {
       <div className="panel-heading"><div><div className="section-kicker">SYNC</div><h2>Connected to Supabase</h2></div></div>
       <div className="muted-copy">Signed in as {cfg.email}. Changes sync within about 20 seconds, and straight away when you switch back to Aurelia. Your AI key, uploaded papers and ink stay on this device.</div>
       <div className="settings-actions"><button className="ghost-button" onClick={() => { disconnectSb(); location.reload() }}>Disconnect this device</button></div>
+      <PdfLinkSetup />
     </section>
   )
   const go = async () => {
@@ -154,5 +156,34 @@ function SupabaseSync() {
       </div>
       {showSql && <div className="code-block"><pre><code>{SETUP_SQL}</code></pre><button className="ghost-button" onClick={() => navigator.clipboard?.writeText(SETUP_SQL)}>Copy SQL</button></div>}
     </section>
+  )
+}
+
+// Paste-a-link PDFs: most exam board and PMT sites block other websites from downloading their files, so
+// the download goes through a tiny function in Dani's own Supabase project. Added once, from any device.
+function PdfLinkSetup() {
+  const [open, setOpen] = useState(false)
+  const [status, setStatus] = useState('')
+  const test = async () => {
+    const c = readSbConfig(); if (!c) return
+    setStatus('Checking…')
+    try {
+      const r = await fetch(`${c.url}/functions/v1/${PROXY_NAME}?url=x`, { headers: { apikey: c.key, Authorization: `Bearer ${await sbToken()}` } })
+      setStatus(r.status === 400 ? 'Working. Paste-a-link is ready in the Exam centre.' : r.status === 404 ? 'Not found yet. Check the function is named fetch-pdf and has finished deploying.' : `It answered ${r.status}. Check the code was pasted in full.`)
+    } catch { setStatus('Couldn\'t reach it. Check the function is named fetch-pdf and has finished deploying.') }
+  }
+  return (
+    <div className="pdf-link-setup">
+      <button className="text-button" onClick={() => setOpen(!open)}>{open ? 'Hide' : 'Set up'} paste-a-link for PDFs</button>
+      {open && <>
+        <ol className="muted-copy setup-steps">
+          <li>In Supabase, click <strong>Edge Functions</strong> in the left menu, then <strong>Deploy a new function</strong> and choose <strong>Via Editor</strong>.</li>
+          <li>Name it <code>{PROXY_NAME}</code>, delete the example code, and paste the code below. Leave <strong>Verify JWT</strong> switched on, so only your account can use it.</li>
+          <li>Click <strong>Deploy function</strong>, wait for it to finish, then press <em>Test it</em> here.</li>
+        </ol>
+        <div className="code-block"><pre><code>{PROXY_CODE}</code></pre><button className="ghost-button" onClick={() => navigator.clipboard?.writeText(PROXY_CODE)}>Copy code</button></div>
+        <div className="settings-actions"><button className="ghost-button" onClick={test}>Test it</button>{status && <span className="muted-copy small">{status}</span>}</div>
+      </>}
+    </div>
   )
 }
