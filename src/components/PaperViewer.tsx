@@ -122,6 +122,22 @@ export function PaperViewer({ paper: stored, remote, onClose }: { paper?: PaperR
   }
   const commit = (list: Stroke[]) => { setHistory(h => [...h.slice(-30), strokes]); setStrokes(list); redrawInk(list); persist(list) }
 
+  // iPad Safari: a Pencil press-and-hold or double tap can start text selection ("selects everything") or a callout.
+  // Block those natively (React's touch listeners are passive, so preventDefault there does nothing).
+  useEffect(() => {
+    const c = inkCanvas.current; if (!c) return
+    const stop = (ev: Event) => ev.preventDefault()
+    const touch = (ev: TouchEvent) => {
+      const t = ev.touches[0] as Touch & { touchType?: string }
+      if (!pencilOnly || t?.touchType === 'stylus') ev.preventDefault()
+    }
+    c.addEventListener('touchstart', touch, { passive: false })
+    c.addEventListener('touchmove', touch, { passive: false })
+    document.addEventListener('selectstart', stop)
+    c.addEventListener('contextmenu', stop)
+    return () => { c.removeEventListener('touchstart', touch); c.removeEventListener('touchmove', touch); document.removeEventListener('selectstart', stop); c.removeEventListener('contextmenu', stop) }
+  }, [pencilOnly, doc, error])
+
   const pos = (e: React.PointerEvent): [number, number, number] => {
     // offsetX/offsetY are measured inside the canvas itself, so they stay right even if something above it is
     // scaled or scrolled (getBoundingClientRect is unreliable for that on iPad Safari).
@@ -138,6 +154,7 @@ export function PaperViewer({ paper: stored, remote, onClose }: { paper?: PaperR
 
   const down = (e: React.PointerEvent) => {
     if (pencilOnly && e.pointerType === 'touch') { pan.current = { x: e.clientX, y: e.clientY }; return }
+    e.preventDefault()
     ;(e.target as Element).setPointerCapture(e.pointerId)
     const p = pos(e)
     if (tool === 'eraser') { const next = eraseAt(p[0], p[1], strokes); if (next.length !== strokes.length) commit(next); current.current = { tool: 'pen', color: '', w: 0, pts: [] }; return }
