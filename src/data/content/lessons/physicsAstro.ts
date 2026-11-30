@@ -1,6 +1,7 @@
 import type { Lesson } from '../types'
 import { diagram, ex, exam, exercise, f, h, mcq, mistake, num, p, prior, q, recap, short, stretch, table, tip, tryIt } from './helpers'
 import { blackBody, cassegrain, exoplanetGraphs, hubbleGraph, magScale, parallax, rayleigh, redshift, refractorRays, spectralBar, windows } from './astroDiagrams'
+import { extendAstro } from './physicsAstroExtra'
 
 // AQA 7408 3.9 Astrophysics option (Paper 3 Section B). Data booklet values: σ = 5.67 × 10⁻⁸ W m⁻² K⁻⁴,
 // Wien constant 2.9 × 10⁻³ m K, c = 3.00 × 10⁸ m s⁻¹, 1 pc = 3.08 × 10¹⁶ m, 1 ly = 9.46 × 10¹⁵ m, 1 AU = 1.50 × 10¹¹ m.
@@ -21,7 +22,7 @@ const hrSvg = `<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg" fon
 <circle cx="245" cy="160" r="4" fill="#ffd166"/><text x="252" y="163">Sun</text>
 </svg>`
 
-export const physicsAstroLessons: Lesson[] = [
+const physicsAstroBase: Lesson[] = [
   {
     id: 'l-astro-refractor', topicId: t(1), subject: 'physics', title: 'Astronomical refracting telescopes', minutes: 35, mode: 'learn',
     intro: 'The first telescope topic: two converging lenses, one ray diagram you must be able to draw, and the angular magnification formula.',
@@ -666,3 +667,5 @@ export const physicsAstroLessons: Lesson[] = [
     ]
   }
 ]
+
+export const physicsAstroLessons: Lesson[] = extendAstro(physicsAstroBase)
