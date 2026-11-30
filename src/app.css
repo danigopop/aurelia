@@ -705,3 +705,4 @@ a.activity-row:hover span{color:var(--text)}
 .app.nav-hidden .sidebar{display:none}
 @media(max-width:800px){.nav-toggle{display:none}.app.nav-hidden .sidebar{display:flex}}
 .main{overflow-x:clip}
+.brand-logo{flex-shrink:0;display:block;filter:drop-shadow(0 0 14px rgba(210,180,133,.18))}

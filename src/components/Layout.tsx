@@ -7,6 +7,35 @@ import { useStore } from '../state/store'
 import { longDate, useNow } from '../lib/time'
 import { SearchBox } from './SearchBox'
 import { SubjectIcon } from './SubjectIcon'
+import { lessons } from '../data/content/lessons'
+
+export function BrandMark({ size = 37 }: { size?: number }) {
+  return (
+    <svg className="brand-logo" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="brand-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#ecd3a2" /><stop offset=".55" stopColor="#d2ad73" /><stop offset="1" stopColor="#b28fcf" /></linearGradient>
+        <radialGradient id="brand-bg" cx=".3" cy=".2" r="1"><stop offset="0" stopColor="#2a2233" /><stop offset="1" stopColor="#17141d" /></radialGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill="url(#brand-bg)" stroke="rgba(201,168,110,.45)" strokeWidth="1.2" />
+      <path d="M18 48 L32 15 L46 48" fill="none" stroke="url(#brand-g)" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="32" cy="37" rx="21" ry="6.2" fill="none" stroke="url(#brand-g)" strokeWidth="2.4" transform="rotate(-16 32 37)" />
+      <path d="M48.5 12.5 l1.5 3.6 3.6 1.5 -3.6 1.5 -1.5 3.6 -1.5 -3.6 -3.6 -1.5 3.6 -1.5z" fill="#ecd3a2" />
+    </svg>
+  )
+}
+
+const HOME_TITLE = 'Aurelia - Your learning. Your pace.'
+function usePageTitle(crumbs: string[]) {
+  const { pathname, search } = useLocation()
+  useEffect(() => {
+    const subj = subjectById[new URLSearchParams(search).get('subject') as SubjectId]
+    const m = pathname.match(/^\/lessons\/([^/]+)/)
+    const lesson = m ? lessons.find(l => l.id === m[1]) : undefined
+    let page = pathname === '/' ? '' : lesson ? lesson.title : crumbs[crumbs.length - 1]
+    if (subj && !lesson && !pathname.startsWith('/subjects')) page += ` (${subj.short})`
+    document.title = page ? `${page} - Aurelia` : HOME_TITLE
+  }, [pathname, search, crumbs.join('/')]) // eslint-disable-line react-hooks/exhaustive-deps
+}
 
 function useCrumbs(): string[] {
   const { pathname } = useLocation()
@@ -40,6 +69,7 @@ export function Layout() {
   const navigate = useNavigate()
   const now = useNow()
   const crumbs = useCrumbs()
+  usePageTitle(crumbs)
   const currentSubject = location.pathname.match(/^\/subjects\/(maths|physics|cs)/)?.[1] as SubjectId | undefined
   const [expanded, setExpanded] = useState<SubjectId | null>(currentSubject ?? null)
 
@@ -55,7 +85,7 @@ export function Layout() {
       <aside className={`sidebar ${mobileOpen ? 'sidebar-open' : ''}`} aria-label="Main navigation">
         <div className="brand">
           <NavLink to="/" className="brand-link" aria-label="Aurelia dashboard">
-            <div className="brand-mark"><span>A</span><i /></div>
+            <BrandMark />
             <div><div className="brand-name">aurelia</div><div className="brand-tag">YOUR LEARNING. YOUR PACE.</div></div>
           </NavLink>
           <button className="icon-btn mobile-close" onClick={() => setMobileOpen(false)} aria-label="Close navigation"><X size={18} /></button>
