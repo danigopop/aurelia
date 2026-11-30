@@ -780,3 +780,5 @@ a.activity-row:hover span{color:var(--text)}
 .skel-board{max-width:340px}.skel-pile strong{font-size:15px}
 .skel-note p{font-size:13.5px}
 .skel-log{font-size:12px}
+.tutor-title{font-style:normal;font-weight:500;color:var(--muted);font-size:.9em}
+.tutor-signature{font-family:Manrope,sans-serif;font-style:italic;color:var(--accent);margin:4px 0 8px}

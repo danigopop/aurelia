@@ -45,7 +45,7 @@ export function NeaPage() {
       <section className="page-head">
         <div className="eyebrow"><span className="eyebrow-line" /> AQA 7517 NEA · STAGESEAT</div>
         <h1>StageSeat workspace<span className="greeting-dot">.</span></h1>
-        <p className="welcome-sub wide">Your NEA tracker, deadlines and decisions in one place. The StageSeat tutor reads this page, so keep it up to date and its advice stays accurate.</p>
+        <p className="welcome-sub wide">Your NEA tracker, deadlines and decisions in one place. Atlas, your NEA mentor, reads this page, so keep it up to date and its advice stays accurate.</p>
       </section>
       <div className="stat-row">
         {neaDeadlines.map(d => {
@@ -89,7 +89,7 @@ export function NeaPage() {
             <p className="muted-copy small">Saved on this device automatically.</p>
           </section>
           <section className="panel">
-            <div className="panel-heading"><div><div className="section-kicker">GET HELP</div><h2>StageSeat tutor</h2></div></div>
+            <div className="panel-heading"><div><div className="section-kicker">GET HELP</div><h2>Atlas, your NEA mentor</h2></div></div>
             <p className="muted-copy">Seven modes, from "What should I do next?" to Algorithm workshop and Debug with me.</p>
             <Link className="primary-button inline" to="/tutors?tutor=stageseat"><Brain size={13} /> Open the tutor</Link>
           </section>

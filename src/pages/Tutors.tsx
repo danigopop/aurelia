@@ -87,14 +87,14 @@ export function TutorsPage() {
       <section className="page-head">
         <div className="eyebrow"><span className="eyebrow-line" /> TEACH · GUIDE · TEST · MARK</div>
         <h1>AI tutors<span className="greeting-dot">.</span></h1>
-        <p className="welcome-sub wide">One tutor per subject plus a StageSeat tutor for your NEA. They know your board, your target grade and the topics you've flagged. Chats are saved on this device.</p>
+        <p className="welcome-sub wide">Elara for Maths, Nova for Physics, Pearl for Computer Science and Atlas for your StageSeat NEA. All four can teach, guide, test and mark, each in their own way. They know your board, your target grade and the topics you've flagged. Chats are saved on this device.</p>
       </section>
 
       <div className="tutor-picker">
         {tutors.map(t => (
           <button key={t.id} className={`tutor-tab ${t.tone === 'gold' ? 'gold' : t.tone} ${t.id === tutor.id ? 'on' : ''}`} onClick={() => pick(t.id)} aria-pressed={t.id === tutor.id}>
             <span className="subject-icon">{t.id === 'stageseat' ? <Drama size={16} /> : <SubjectIcon id={t.id as SubjectId} size={16} />}</span>
-            <span><strong>{t.name}</strong><small>{t.role}</small></span>
+            <span><strong>{t.name}{t.title ? <em className="tutor-title"> · {t.title}</em> : null}</strong><small>{t.role}</small></span>
           </button>
         ))}
       </div>
@@ -120,7 +120,7 @@ export function TutorsPage() {
           <div className="chat-log" aria-live="polite">
             {chat.length === 0 && !busy && (
               <div className="chat-empty">
-                <p className="muted-copy">{tutor.style} Try one of these:</p>
+                <p className="muted-copy">{tutor.style}</p>{tutor.signature && <p className="tutor-signature">“{tutor.signature}”</p>}<p className="muted-copy">Try one of these:</p>
                 <div className="chip-row">{tutor.starters.map(s => <button key={s} className="chip" disabled={!connected} onClick={() => send(s)}>{s}</button>)}</div>
               </div>
             )}

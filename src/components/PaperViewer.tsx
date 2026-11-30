@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import type { PDFDocumentProxy } from 'pdfjs-dist'
 import { ChevronLeft, ChevronRight, Eraser, Highlighter, PenLine, Trash2, Undo2, X, ZoomIn, ZoomOut, Hand, Timer, ExternalLink } from 'lucide-react'
 import { idb } from '../lib/idb'
@@ -122,8 +123,13 @@ export function PaperViewer({ paper: stored, remote, onClose }: { paper?: PaperR
   const commit = (list: Stroke[]) => { setHistory(h => [...h.slice(-30), strokes]); setStrokes(list); redrawInk(list); persist(list) }
 
   const pos = (e: React.PointerEvent): [number, number, number] => {
-    const r = inkCanvas.current!.getBoundingClientRect()
-    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, e.pointerType === 'pen' ? e.pressure || 0.5 : 0.5]
+    // offsetX/offsetY are measured inside the canvas itself, so they stay right even if something above it is
+    // scaled or scrolled (getBoundingClientRect is unreliable for that on iPad Safari).
+    const c = inkCanvas.current!, ne = e.nativeEvent
+    const pr = e.pointerType === 'pen' ? e.pressure || 0.5 : 0.5
+    if (ne.target === c && c.offsetWidth) return [ne.offsetX / c.offsetWidth, ne.offsetY / c.offsetHeight, pr]
+    const r = c.getBoundingClientRect()
+    return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height, pr]
   }
   const eraseAt = (x: number, y: number, list: Stroke[]) => {
     const rad = 14 / size.current.W
@@ -159,7 +165,9 @@ export function PaperViewer({ paper: stored, remote, onClose }: { paper?: PaperR
   const mm = Math.floor(elapsed / 60000), ss = Math.floor((elapsed % 60000) / 1000)
   const pages = doc?.numPages ?? paper.pages ?? 1
 
-  return (
+  // Rendered into the app root, outside .content: the page content is scaled with CSS zoom (text size setting) and animated with
+  // transforms, and on iPad Safari both shift pointer coordinates, so ink landed away from the Pencil.
+  return createPortal(
     <div className="paper-viewer" role="dialog" aria-modal="true" aria-label={paper.name}>
       <div className="paper-toolbar">
         <strong className="paper-name">{paper.name}</strong>
@@ -199,5 +207,5 @@ export function PaperViewer({ paper: stored, remote, onClose }: { paper?: PaperR
       </div>
       <div className="paper-hint">{pencilOnly ? 'Pencil writes, finger scrolls.' : 'Finger and Pencil both write.'} Ink saves automatically on this device.{remote ? ' Notes © Physics & Maths Tutor, loaded from their site.' : ''}</div>
     </div>
-  )
+  , document.querySelector('.app') ?? document.body)
 }
