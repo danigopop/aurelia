@@ -17,6 +17,7 @@ import { mathsCoreLessons } from './lessons/mathsCore'
 import { csNetworkLessons1 } from './lessons/csNetworking'
 import { csNetworkLessons2 } from './lessons/csNetworking2'
 import { csProgrammingLessons } from './lessons/csProgramming'
+import { csProgramming2Lessons } from './lessons/csProgramming2'
 import { physicsNuclearLessons } from './lessons/physicsNuclear'
 import { physicsMeasureLessons } from './lessons/physicsMeasure'
 import { mathsPure1aLessons } from './lessons/mathsPure1a'
@@ -265,6 +266,6 @@ const coreLessons: Lesson[] = [
 ]
 
 // Deep lessons first in each subject, by spec order of what's being taught now.
-export const lessons: Lesson[] = [...csDatabaseLessons, ...csNetworkLessons1, ...csNetworkLessons2, ...csProgrammingLessons, ...physicsNuclearLessons, ...physicsMeasureLessons, ...mathsPure1aLessons, ...mathsPure1bLessons, ...mathsPure1cLessons, ...mathsPure1dLessons, ...mathsRadiansLessons, ...mathsDiffDeepLessons, ...mathsIntDeepLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons, ...mathsRevisionLessons.filter(l => ![...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons].some(c => c.id === l.id)), ...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons.filter(l => l.id !== 'l-maths-radians'), ...mathsSuvatLessons, ...mathsForcesLessons, ...coreLessons.filter(l => ![...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons].some(c => c.id === l.id))]
+export const lessons: Lesson[] = [...csDatabaseLessons, ...csNetworkLessons1, ...csNetworkLessons2, ...csProgrammingLessons, ...csProgramming2Lessons, ...physicsNuclearLessons, ...physicsMeasureLessons, ...mathsPure1aLessons, ...mathsPure1bLessons, ...mathsPure1cLessons, ...mathsPure1dLessons, ...mathsRadiansLessons, ...mathsDiffDeepLessons, ...mathsIntDeepLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons, ...mathsRevisionLessons.filter(l => ![...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons].some(c => c.id === l.id)), ...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons.filter(l => l.id !== 'l-maths-radians'), ...mathsSuvatLessons, ...mathsForcesLessons, ...coreLessons.filter(l => ![...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons].some(c => c.id === l.id))]
 
 export const lessonsByTopic: Record<string, Lesson[]> = lessons.reduce((m, l) => { (m[l.topicId] ??= []).push(l); return m }, {} as Record<string, Lesson[]>)
