@@ -375,7 +375,7 @@ const cs: Subject = {
       ['4.14.3.1', 'Analysis (9 marks)'],
       ['4.14.3.2', 'Documented design (12 marks)'],
       ['4.14.3.3', 'Technical solution (42 marks)', 'Implementation deadline: 17 December 2026'],
-      ['4.14.3.5', 'Testing (8 marks)', 'Deadline: 14 January 2027'],
+      ['4.14.3.5', 'Testing (8 marks)', 'Deadline: 7 January 2027'],
       ['4.14.3.6', 'Evaluation (4 marks)', 'Deadline: late January 2027']
     ], { ref: '4.14', blurb: 'StageSeat, your Django theatre booking project' })
   ]
