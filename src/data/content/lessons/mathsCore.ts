@@ -51,6 +51,23 @@ const sector = (() => {
   return svg(600, 200, s)
 })()
 
+// Ball thrown up at 14.7 m/s: velocity arrows on the way up and down, and its v–t graph crossing zero at the top.
+const sPx = (m: number) => 220 - m * 15.4
+const upDown = svg(640, 260, [
+  line(40, 222, 220, 222, { opacity: 0.5 }), text(130, 242, 'point of projection (back here at 3 s, 14.7↓)', { size: 10.5, opacity: 0.8 }),
+  ...[0, 0.5, 1].map(t => { const v = 14.7 - 9.8 * t, y = sPx(14.7 * t - 4.9 * t * t); return circle(95, y, 5, { fill: col.blue, color: col.blue }) + arrow(80, y, 80, y - v * 3.4, { color: col.green, width: 2 }) + text(70, y - v * 1.7 + 4, `${v.toFixed(1)}↑`, { size: 10, anchor: 'end', color: col.green }) }),
+  ...[2, 2.5].map(t => { const v = 9.8 * t - 14.7, y = sPx(14.7 * t - 4.9 * t * t); return circle(165, y, 5, { fill: col.rose, color: col.rose }) + arrow(180, y, 180, y + v * 3.4, { color: col.rose, width: 2 }) + text(190, y + v * 1.7 + 4, `${v.toFixed(1)}↓`, { size: 10, anchor: 'start', color: col.rose }) }),
+  circle(130, sPx(11.025), 6, { fill: col.gold, color: col.gold }), text(142, sPx(11.025) + 4, 'top: v = 0, a = −9.8', { size: 11, anchor: 'start', weight: 700, color: col.gold }),
+  text(130, 18, 'Speeds (m s⁻¹) every 0.5 s', { size: 11, weight: 700 }),
+  axes(330, 130, 280, 110, 't (s)', 'v (m s⁻¹)', 110),
+  line(330, 30, 330, 230, { opacity: 0 }),
+  plot(330, 230, 240, 200, t => 14.7 - 9.8 * t, 0, 3, -14.7, 14.7, { color: col.blue }),
+  circle(450, 130, 5, { fill: col.gold, color: col.gold }), text(456, 120, 'v = 0 at t = 1.5 s (the top)', { size: 11, anchor: 'start', weight: 700, color: col.gold }),
+  text(324, 34, '14.7', { size: 10.5, anchor: 'end' }), text(324, 234, '−14.7', { size: 10.5, anchor: 'end' }),
+  text(342, 124, 'going up (v > 0)', { size: 10.5, anchor: 'start', color: col.green }), text(470, 200, 'coming down (v < 0)', { size: 10.5, anchor: 'end', color: col.rose }),
+  text(470, 250, 'gradient = −9.8 the whole time', { size: 10.5, opacity: 0.85 })
+].join(''))
+
 const vtGraph = svg(560, 230, [
   axes(50, 190, 480, 170, 't (s)', 'v (m s⁻¹)'),
   path('M50 140 L410 50 L410 190 L50 190 Z', { fill: col.blue, opacity: 0.18, color: 'none' }),
@@ -298,8 +315,36 @@ export const mathsCoreLessons: Lesson[] = [
       notation('Choose a positive direction and stick to it. For vertical motion with up positive, a = −9.8 m s⁻². Displacement s is measured from the start, so landing below the start gives a negative s.'),
       ex('Example 1', 'A car moving at 4 m s⁻¹ accelerates at 2.5 m s⁻² for 6 s. Find its final speed and the distance travelled.', ['v = 4 + 2.5 × 6 = 19 m s⁻¹', 's = 4 × 6 + ½ × 2.5 × 36 = 24 + 45 = 69 m'], '19 m s⁻¹; 69 m'),
       ex('Example 2', 'A car travelling at 30 m s⁻¹ brakes uniformly and stops in 75 m. Find the deceleration.', ['u = 30, v = 0, s = 75; use v² = u² + 2as', '0 = 900 + 150a, a = −6'], '6 m s⁻²'),
+      h('Reading the question: values it gives you without numbers'),
+      p('Most suvat questions hide one or two of the five values in words. Before choosing an equation, read the question for these phrases and write the value down next to s, u, v, a and t.'),
+      table(['The question says…', 'So you write…', 'Why'], [
+        ['"starts from rest", "released from rest", "dropped"', 'u = 0', 'Not moving at the start, so the initial velocity is zero.'],
+        ['"comes to rest", "stops", "brought to rest"', 'v = 0', 'Not moving at the end of that stage.'],
+        ['"greatest height", "highest point", "at the top"', 'v = 0', 'See the explanation below: velocity changes from up to down, so it passes through zero.'],
+        ['"returns to the point of projection", "back to where it started"', 's = 0', 'Displacement is measured from the start, so being back there means zero displacement, even though it has travelled a distance.'],
+        ['"hits the ground" from h metres above it (up positive)', 's = −h', 'The ground is below the start.'],
+        ['"constant speed", "steady velocity"', 'a = 0', 'Velocity is not changing.'],
+        ['"moves freely under gravity", "projected vertically"', 'a = −9.8 (up positive)', 'The only force is weight; air resistance is ignored.'],
+        ['"decelerates at 3 m s⁻²", "retardation 3 m s⁻²"', 'a = −3', 'Acceleration against the direction of motion.'],
+        ['"released from a balloon rising at 4 m s⁻¹"', 'u = +4, not 0', 'The object shares the velocity of whatever was carrying it.']
+      ]),
+      h('Why v = 0 at the top'),
+      diagram(upDown, 'A ball thrown up at 14.7 m s⁻¹. Velocity falls by 9.8 m s⁻¹ every second: positive on the way up, zero at the top, then negative on the way down.'),
+      p('Take up as positive. On the way up the ball is moving upwards, so **v > 0**. On the way down it is moving downwards, so **v < 0**. Gravity changes the velocity smoothly by −9.8 m s⁻¹ every second, with no jumps. A quantity that goes smoothly from positive to negative has to pass through **zero**, and the instant it does is the instant the ball stops going up and starts coming down: the highest point.'),
+      p('Another way to see it: if v were still positive, the ball would still be rising, so it would not yet be at the top. If v were negative, it would already be falling, so it has passed the top. The only possibility at the top itself is v = 0.'),
+      mistake('**v = 0 does not mean a = 0.** At the top the ball is stationary for an instant, but gravity is still acting, so a = −9.8 m s⁻². If a were 0 there, the velocity would stay at 0 and the ball would hover forever. On the v–t graph, v = 0 is where the line crosses the t-axis; the gradient (a) is still −9.8.'),
+      p('Two more facts follow from the graph being a straight line through zero:'),
+      table(['Fact', 'Example (u = 14.7 m s⁻¹)'], [
+        ['Time up = time down (back to the start)', '1.5 s up, 1.5 s down: back after 3.0 s, from s = 0 → 0 = 14.7t − 4.9t²'],
+        ['Passes any height with the same speed going up and coming down', 'Returns to the start at 14.7 m s⁻¹ downwards (v = −14.7)'],
+        ['Two values of t for the same s (a quadratic)', 's = 9.8 at t = 1.0 (going up) and t = 2.0 (coming down)']
+      ]),
+      tip('Use these as checks, not as shortcuts you have to justify. If you are asked for the time to return, still write 0 = ut + ½at² and solve; it takes one line.'),
+      ex('Example 3a: spotting the hidden values', 'A ball is thrown vertically upwards from ground level and returns to the ground 4 s later. Find the speed of projection and the greatest height.',
+        ['"Returns to the ground" (its starting level): s = 0, t = 4, a = −9.8. Want u.', 's = ut + ½at²: 0 = 4u − 4.9 × 16, so u = 19.6 m s⁻¹', 'Greatest height: v = 0 at the top. v² = u² + 2as: 0 = 19.6² − 19.6s, s = 19.6 m', 'Check: time to top = 19.6/9.8 = 2 s, which is half of 4 s, as it should be.'],
+        '19.6 m s⁻¹; 19.6 m'),
       h('Vertical motion under gravity'),
-      ex('Example 3', 'A ball is thrown vertically upwards at 14.7 m s⁻¹. Find the time to the top and the greatest height.', ['At the top v = 0. v = u + at: 0 = 14.7 − 9.8t, t = 1.5 s', 'v² = u² + 2as: 0 = 14.7² − 19.6s, s = 11.0 m'], '1.5 s; 11.0 m'),
+      ex('Example 3', 'A ball is thrown vertically upwards at 14.7 m s⁻¹. Find the time to the top and the greatest height.', ['Up positive: u = 14.7, a = −9.8. "Greatest height" means v = 0 (it has stopped rising).', 'v = u + at: 0 = 14.7 − 9.8t, t = 1.5 s', 'v² = u² + 2as: 0 = 14.7² − 19.6s, s = 11.0 m'], '1.5 s; 11.0 m'),
       ex('Example 4', 'A stone is thrown upwards at 8 m s⁻¹ from the top of a 20 m cliff. Find when it hits the sea and its speed then.', ['Up positive: s = −20, u = 8, a = −9.8', '−20 = 8t − 4.9t², so 4.9t² − 8t − 20 = 0', 't = 3.00 s (reject the negative root)', 'v = 8 − 9.8 × 3.00 = −21.4, so speed 21.4 m s⁻¹'], '3.00 s; 21.4 m s⁻¹'),
       watch('"Assume the stone is a particle" and "ignore air resistance" are the modelling assumptions. Edexcel often asks for one, or how a refinement would change the answer.'),
       h('Multi-stage journeys and meetings'),
@@ -312,6 +357,12 @@ export const mathsCoreLessons: Lesson[] = [
         q('A particle moves 15 m while its speed increases from 2 m s⁻¹ to 8 m s⁻¹. Find a and t.', ['a = 2 m s⁻²', 't = 3 s']),
         q('A stone is dropped from rest from a 45 m tower. Find the time to reach the ground and its speed on impact.', ['3.03 s', '29.7 m s⁻¹'])
       ]),
+      exercise('Exercise A2 · Hidden values', [
+        q('For each, write down the value given in words: (a) a lift starts from rest; (b) a stone reaches its highest point; (c) a ball thrown up is caught at the height it was thrown from; (d) a train travels at a steady 25 m s⁻¹.', ['(a) u = 0', '(b) v = 0', '(c) s = 0', '(d) a = 0']),
+        q('A ball thrown vertically upwards reaches a greatest height of 10 m above the point of projection. Find its speed of projection.', '14 m s⁻¹ (0 = u² − 19.6 × 10)'),
+        q('A sandbag is released from a balloon rising at 4 m s⁻¹, 30 m above the ground. Find the time for it to reach the ground.', '2.92 s (u = +4, s = −30: 4.9t² − 4t − 30 = 0)', undefined, 'P'),
+        q('Explain why a particle thrown vertically upwards has zero velocity but non-zero acceleration at its highest point.', 'Velocity changes from positive (up) to negative (down), so it passes through zero at the top; gravity still acts there, so a = −9.8 m s⁻² (otherwise it would stay at rest).', undefined, 'E')
+      ]),
       exercise('Exercise B · Gravity, stages and meetings', [
         q('A stone is thrown upwards at 8 m s⁻¹ from a 20 m cliff. Find the time to reach the sea.', '3.00 s'),
         q('Find the total distance for the train in Example 5 if the constant-speed stage lasts 30 s instead.', '730 m'),
@@ -321,7 +372,7 @@ export const mathsCoreLessons: Lesson[] = [
       exam('A particle P is projected vertically upwards with speed 21 m s⁻¹ from a point A, 2.8 m above the ground. P moves freely under gravity until it hits the ground.\n(a) Find the greatest height of P above the ground.\n(b) Find the time from projection to hitting the ground.', 6, ['(a) 0 = 21² − 2 × 9.8 × s (M1)', '(a) s = 22.5, so height above ground 25.3 m (A1 A1)', '(b) −2.8 = 21t − 4.9t² (M1)', '(b) 4.9t² − 21t − 2.8 = 0 → t = 4.42 s (M1 A1)'], 'Give answers to 2 or 3 s.f. when g = 9.8 is used: Edexcel penalises over-precise answers.', ['(a) s = 441/19.6 = 22.5 m; 22.5 + 2.8 = 25.3 m', '(b) t = [21 + √(441 + 54.88)]/9.8 = (21 + 22.27)/9.8 = 4.42 s']),
       keyterms([['Particle', 'Model in which an object\'s size is ignored, so it moves as a point.'], ['Displacement', 'Distance in a given direction from a fixed point.'], ['Deceleration', 'Negative acceleration (slowing down).']])
     ],
-    summary: ['v = u + at; s = ½(u + v)t; s = ut + ½at²; s = vt − ½at²; v² = u² + 2as', 'Pick the equation missing the unknown you do not need', 'Fix a positive direction; g = −9.8 when up is positive', 'v–t graph: gradient a, area s', 'Constant acceleration only'],
+    summary: ['v = u + at; s = ½(u + v)t; s = ut + ½at²; s = vt − ½at²; v² = u² + 2as', 'Pick the equation missing the unknown you do not need', 'Read for hidden values: from rest u = 0; stops or top v = 0; back to start s = 0; steady speed a = 0', 'At the top v = 0 but a = −9.8 still', 'Fix a positive direction; g = −9.8 when up is positive', 'v–t graph: gradient a, area s', 'Constant acceleration only'],
     checks: [
       num('lc-suvat-1', 'maths-mech-2', 1, 'A car accelerates from 4 m s⁻¹ at 2 m s⁻² for 5 s. Find the distance travelled (m).', 45, 0.01, 's = ut + ½at² = 20 + 25 = 45 m.'),
       num('lc-suvat-2', 'maths-mech-2', 2, 'A stone is dropped from rest from a 20 m cliff. How long does it take to hit the sea? (g = 9.8, 2 d.p.)', 2.02, 0.01, '20 = ½ × 9.8 × t², t² = 4.082, t = 2.02 s.', 's'),
@@ -331,6 +382,8 @@ export const mathsCoreLessons: Lesson[] = [
       num('lq-suvat-1', 'maths-mech-2', 2, 'A car at 30 m s⁻¹ stops in 75 m. Deceleration (m s⁻²)?', 6, 0.01, '0 = 900 + 150a.', 'm s⁻²'),
       num('lq-suvat-2', 'maths-mech-2', 2, 'Greatest height (m, 1 d.p.) of a ball thrown up at 14.7 m s⁻¹.', 11.0, 0.05, '14.7²/19.6 = 11.0.', 'm'),
       num('lq-suvat-3', 'maths-mech-2', 2, 'Total distance (m) for: 0 → 20 m s⁻¹ in 8 s, 20 s at 20 m s⁻¹, then to rest in 5 s.', 530, 0.5, '80 + 400 + 50.', 'm'),
+      mcq('lq-suvat-5', 'maths-mech-2', 1, 'Why is v = 0 at the greatest height of a ball thrown straight up?', ['Velocity changes from upwards to downwards, so it passes through zero at the top', 'Gravity stops acting at the top', 'The acceleration is zero there', 'Because s is greatest, v must be greatest'], 'v goes from positive to negative smoothly, so it is zero at the turning point. Gravity (a = −9.8) still acts.'),
+      num('lq-suvat-6', 'maths-mech-2', 2, 'A ball thrown up from ground level lands 4 s later. Speed of projection (m s⁻¹)?', 19.6, 0.05, 's = 0, t = 4: 0 = 4u − 4.9 × 16, u = 19.6.', 'm s⁻¹'),
       mcq('lq-suvat-4', 'maths-mech-2', 1, 'With upwards positive, a particle thrown up has acceleration…', ['−9.8 m s⁻² throughout', '+9.8 m s⁻² on the way up', '0 at the top', '−9.8 only on the way down'], 'Gravity acts throughout, including at the top.')
     ]
   }
