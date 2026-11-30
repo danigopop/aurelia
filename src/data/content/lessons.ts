@@ -10,6 +10,7 @@ import { mathsSuvatLessons } from './lessons/mathsSuvat'
 import { mathsForcesLessons } from './lessons/mathsForces'
 import { mathsTrigY2Lessons } from './lessons/mathsTrigY2'
 import { mathsIntY2Lessons } from './lessons/mathsIntY2'
+import { mathsHypY2Lessons } from './lessons/mathsHypY2'
 import { csCoreLessons } from './lessons/csCore'
 import { physicsCoreLessons } from './lessons/physicsCore'
 import { mathsCoreLessons } from './lessons/mathsCore'
@@ -252,6 +253,6 @@ const coreLessons: Lesson[] = [
 ]
 
 // Deep lessons first in each subject, by spec order of what's being taught now.
-export const lessons: Lesson[] = [...csDatabaseLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsRevisionLessons.filter(l => ![...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons].some(c => c.id === l.id)), ...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons, ...mathsForcesLessons, ...coreLessons.filter(l => ![...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons].some(c => c.id === l.id))]
+export const lessons: Lesson[] = [...csDatabaseLessons, ...physicsFieldLessons, ...physicsFieldLessons2, ...physicsAstroLessons, ...mathsParametricLessons, ...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons, ...mathsRevisionLessons.filter(l => ![...mathsDiffY2Lessons, ...mathsTrigY2Lessons, ...mathsIntY2Lessons, ...mathsHypY2Lessons].some(c => c.id === l.id)), ...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons, ...mathsForcesLessons, ...coreLessons.filter(l => ![...csCoreLessons, ...physicsCoreLessons, ...mathsCoreLessons, ...mathsSuvatLessons].some(c => c.id === l.id))]
 
 export const lessonsByTopic: Record<string, Lesson[]> = lessons.reduce((m, l) => { (m[l.topicId] ??= []).push(l); return m }, {} as Record<string, Lesson[]>)
