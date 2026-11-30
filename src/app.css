@@ -785,3 +785,9 @@ body:has(.paper-viewer){-webkit-user-select:none;user-select:none}
 .skel-log{font-size:12px}
 .tutor-title{font-style:normal;font-weight:500;color:var(--muted);font-size:.9em}
 .tutor-signature{font-family:Manrope,sans-serif;font-style:italic;color:var(--accent);margin:4px 0 8px}
+
+/* Profile picture */
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.big{width:56px;height:56px;font-size:20px}
+.avatar-picker{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.avatar-picker label.ghost-button{cursor:pointer}

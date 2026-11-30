@@ -59,6 +59,8 @@ export interface AppState {
   theme: 'dark' | 'light'
   textScale: number
   displayName: string
+  /** Profile picture: a small JPEG data URL (about 10 KB), so it syncs with everything else. */
+  avatar?: string
   energy: Energy
   defaultEnergy: Energy
   targets: Partial<Record<SubjectId, Grade>>

@@ -10,6 +10,36 @@ import { Link } from 'react-router-dom'
 
 const grades: Grade[] = ['A*', 'A', 'B', 'C', 'D', 'E']
 
+// Profile picture: cropped to a centred square and shrunk to 160 px, so it stays tiny and syncs across devices.
+function AvatarPicker() {
+  const { state, update, notify } = useStore()
+  const pick = (file?: File) => {
+    if (!file) return
+    const url = URL.createObjectURL(file), img = new Image()
+    img.onload = () => {
+      const n = 160, c = document.createElement('canvas'); c.width = c.height = n
+      const side = Math.min(img.width, img.height)
+      c.getContext('2d')!.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, n, n)
+      const data = c.toDataURL('image/jpeg', 0.85)
+      URL.revokeObjectURL(url)
+      update(s => ({ ...s, avatar: data }))
+      notify('Profile picture updated')
+    }
+    img.onerror = () => { URL.revokeObjectURL(url); notify('That file couldn\'t be read as an image') }
+    img.src = url
+  }
+  const initial = (state.displayName.trim()[0] ?? 'A').toUpperCase()
+  return (
+    <div className="field"><span>Profile picture</span>
+      <div className="avatar-picker">
+        <div className="avatar big">{state.avatar ? <img src={state.avatar} alt="Your profile picture" /> : initial}</div>
+        <label className="ghost-button">Choose a photo<input type="file" accept="image/*" hidden onChange={e => { pick(e.target.files?.[0]); e.target.value = '' }} /></label>
+        {state.avatar && <button className="ghost-button" onClick={() => update(s => ({ ...s, avatar: undefined }))}>Remove</button>}
+      </div>
+    </div>
+  )
+}
+
 export function SettingsPage() {
   const store = useStore()
   const { state, set } = store
@@ -28,6 +58,7 @@ export function SettingsPage() {
       <div className="settings-grid">
         <section className="panel">
           <div className="panel-heading"><div><div className="section-kicker">PERSONALISATION</div><h2>You</h2></div></div>
+          <AvatarPicker />
           <label className="field"><span>Display name</span><input value={state.displayName} onChange={e => set('displayName', e.target.value)} /></label>
           <div className="field"><span>Target grades</span>
             <div className="target-grid">

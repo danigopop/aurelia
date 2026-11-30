@@ -141,7 +141,7 @@ export function Layout() {
           </div>
           <NavLink to="/settings" className={({ isActive }) => `nav-link settings-link ${isActive ? 'active' : ''}`}><settingsItem.icon size={17} /><span>Settings</span></NavLink>
           <NavLink to="/settings" className="profile">
-            <div className="avatar">{initial}</div>
+            <div className="avatar">{state.avatar ? <img src={state.avatar} alt="" /> : initial}</div>
             <div className="profile-copy"><strong>{state.displayName || 'Your study space'}</strong><span>Year 13 · A-Level</span></div>
             <ChevronRight size={16} />
           </NavLink>
@@ -163,7 +163,7 @@ export function Layout() {
             <button className="theme-toggle" onClick={() => set('theme', state.theme === 'dark' ? 'light' : 'dark')} aria-label="Toggle colour theme">
               {state.theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}<span>{state.theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
             </button>
-            <NavLink to="/settings" className="avatar top-avatar" aria-label="Settings and profile">{initial}</NavLink>
+            <NavLink to="/settings" className="avatar top-avatar" aria-label="Settings and profile">{state.avatar ? <img src={state.avatar} alt="" /> : initial}</NavLink>
           </div>
         </header>
         <div className="content" id="main-content">

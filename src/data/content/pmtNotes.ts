@@ -59,7 +59,8 @@ function buildPage(slug: string, subject: SubjectId): PmtPage {
     slug,
     title: pageTitles[slug] ?? slug,
     site: `${SITE}${area}${slug}/`,
-    docs: r.items.map(([code, label, file], i) => ({
+    // Dani wants the Advanced notes, so the Concise versions are left out and full notes come before Definitions.
+    docs: r.items.map((it, i) => [it, i] as const).filter(([[code]]) => code !== 'C').sort(([[a]], [[b]]) => (a === 'D' ? 1 : 0) - (b === 'D' ? 1 : 0)).map(([[code, label, file], i]) => ({
       id: `pmt-${slug}-${i}`,
       kind: kinds[code],
       label: code === 'A' || code === 'C' ? label : label,
