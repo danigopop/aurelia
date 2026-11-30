@@ -68,6 +68,8 @@ export function Dashboard() {
   const slots = week ? slotsFor(week, ttDay) : []
   const nowMin = now.getHours() * 60 + now.getMinutes()
   const freePeriods = slots.filter(s => s.kind === 'study' || s.kind === 'none').length
+  const todayPlan = state.plan.filter(s => s.date === isoDate(now) && s.status !== 'skipped').sort((x, y) => x.start.localeCompare(y.start))
+  const offDayPlan = !inTerm(now) && todayPlan.length > 0
   const showIso = isoDate(showDate)
   const daySessions = state.plan.filter(s => s.date === showIso && s.status !== 'skipped')
   const sessionAt = (start: string) => daySessions.find(s => s.start === start)
@@ -203,6 +205,24 @@ export function Dashboard() {
 
       <section className="lower-grid three">
         <div className="panel">
+          {offDayPlan ? (
+            <>
+              <div className="panel-heading">
+                <div><div className="section-kicker">{sw.kind === 'holiday' ? 'HOLIDAY PLAN · TODAY' : sw.kind === 'exams' ? 'EXAM LEAVE PLAN · TODAY' : 'WEEKEND PLAN · TODAY'}</div><h2>{now.toLocaleDateString('en-GB', { weekday: 'long' })}</h2></div>
+              </div>
+              <div className="tt-later" style={{ marginTop: 0, paddingTop: 0, borderTop: 0 }}>
+                {todayPlan.map(ss => (
+                  <Link key={ss.id} className={`tt-later-row ${ss.status}`} to={`/subjects/${ss.subject}/topic/${ss.topicId}`}>
+                    <span className="tt-period">{ss.start}<small>{ss.minutes} min</small></span>
+                    <span className={`tt-bar ${subjectById[ss.subject].tone}`} />
+                    <span className="tt-copy"><strong>{ss.status === 'done' ? '✓ ' : ''}{topicById[ss.topicId]?.topic.title ?? 'Study'}</strong><small>{subjectById[ss.subject].short} · {ss.method}</small></span>
+                  </Link>
+                ))}
+              </div>
+              <div className="muted-copy small">{week ? `Back at school ${isToday ? 'today' : `${dayNames[ttDay]} ${showDate.getDate()} ${showDate.toLocaleDateString('en-GB', { month: 'short' })}`} (Week ${week}). ` : ''}<Link to="/planner">Open study planner</Link></div>
+            </>
+          ) : (
+            <>
           <div className="panel-heading">
             <div><div className="section-kicker">{isToday ? 'TODAY AT SCHOOL' : sw.kind === 'holiday' ? 'HOLIDAY · FIRST DAY BACK' : sw.kind === 'exams' ? 'EXAM LEAVE' : 'NEXT SCHOOL DAY'}</div><h2>{isToday ? dayNames[ttDay] : `${dayNames[ttDay]} ${showDate.getDate()} ${showDate.toLocaleDateString('en-GB', { month: 'short' })}`}{week && <span className="exam-year">Week {week}</span>}</h2></div>
           </div>
@@ -242,6 +262,8 @@ export function Dashboard() {
                 </div>
               )}
               <div className="muted-copy small">{daySessions.length ? `${daySessions.length} planned session${daySessions.length > 1 ? 's' : ''} for this day. ` : `${freePeriods} free or private study periods. `}<Link to="/planner">{state.plan.some(s => s.date >= isoDate(now)) ? 'Open study planner' : 'Build a plan to fill them'}</Link></div>
+            </>
+          )}
             </>
           )}
         </div>
