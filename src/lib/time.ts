@@ -10,9 +10,20 @@ export function useNow(intervalMs = 30000) {
   return now
 }
 
+const greetingSets: Record<'late' | 'morning' | 'afternoon' | 'evening', string[]> = {
+  late: ['Still up', 'Hello, night owl', 'Late one tonight', 'Quiet hours', 'Burning the midnight oil'],
+  morning: ['Good morning', 'Morning', 'Rise and shine', 'Hello, early bird', 'Fresh start', 'Top of the morning', 'Morning, sunshine', 'Bright and early'],
+  afternoon: ['Good afternoon', 'Hey there', 'Afternoon', 'Welcome back', 'Hello again', 'Nice to see you', 'Hi there'],
+  evening: ['Good evening', 'Evening', 'Welcome back', 'Hello again', 'Winding down', 'Nice to see you', 'Hey there']
+}
+
+/** A greeting that suits the time of day and changes each day (and each part of the day). */
 export const greeting = (d: Date) => {
   const h = d.getHours()
-  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
+  const part = h < 5 ? 'late' : h < 12 ? 'morning' : h < 18 ? 'afternoon' : h < 23 ? 'evening' : 'late'
+  const list = greetingSets[part]
+  const seed = d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate() + part.length * 7
+  return list[seed % list.length]
 }
 
 export const longDate = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })

@@ -13,19 +13,47 @@ import { videosForTopic } from '../lib/videos'
 import { questionsByTopic } from '../data/content/questions'
 import { NotFound } from './NotFound'
 
+const specOrder: Record<string, number> = {}
+subjects.forEach(sub => { let i = 0; sub.sections.forEach(sec => sec.topics.forEach(t => { specOrder[t.id] = i++ })) })
+
 export function LessonsPage() {
   const { state } = useStore()
   const [params, setParams] = useSearchParams()
   const subject = (params.get('subject') as SubjectId) || 'maths'
   const s = subjectById[subject]
-  const mine = lessons.filter(l => l.subject === subject)
+  const [query, setQuery] = useState('')
+  const [section, setSection] = useState('all')
+  const [show, setShow] = useState<'all' | 'todo' | 'done'>('all')
+  useEffect(() => { setSection('all') }, [subject])
+  const mine = lessons.filter(l => l.subject === subject && topicById[l.topicId])
+    .map((l, i) => ({ l, i }))
+    .sort((a, b) => (specOrder[a.l.topicId] ?? 999) - (specOrder[b.l.topicId] ?? 999) || a.i - b.i)
+    .map(x => x.l)
   const done = mine.filter(l => state.lessons[l.id]?.done).length
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const shown = mine.filter(l => {
+    const t = topicById[l.topicId]
+    if (section !== 'all' && t.section.id !== section) return false
+    const isDone = !!state.lessons[l.id]?.done
+    if (show === 'done' && !isDone) return false
+    if (show === 'todo' && isDone) return false
+    if (!words.length) return true
+    const hay = `${l.title} ${l.intro} ${t.topic.title} ${t.topic.ref} ${t.section.title}`.toLowerCase()
+    return words.every(w => hay.includes(w))
+  })
+  const groups: { id: string; title: string; ref?: string; items: typeof shown }[] = []
+  shown.forEach(l => {
+    const t = topicById[l.topicId]
+    const g = groups.find(x => x.id === t.section.id)
+    if (g) g.items.push(l); else groups.push({ id: t.section.id, title: t.section.title, ref: t.section.ref, items: [l] })
+  })
+  const sectionsWithLessons = s.sections.filter(sec => mine.some(l => topicById[l.topicId].section.id === sec.id))
   return (
     <>
       <section className="page-head">
         <div className="eyebrow"><span className="eyebrow-line" /> WRITTEN LESSONS · WORKED EXAMPLES · KNOWLEDGE CHECKS</div>
         <h1>Lessons<span className="greeting-dot">.</span></h1>
-        <p className="welcome-sub wide">Aurelia's own lessons, written to the specification. Each one explains the idea, walks through worked examples step by step and ends with a quick check. Videos have their own page.</p>
+        <p className="welcome-sub wide">Aurelia's own lessons, written to the specification and listed in specification order. Each one explains the idea, walks through worked examples step by step and ends with a quiz. Videos have their own page.</p>
       </section>
       <div className="toolbar">
         <div className="segmented" role="tablist">
@@ -33,23 +61,41 @@ export function LessonsPage() {
         </div>
         <span className="muted-copy">{mine.length} lessons · {done} completed</span>
       </div>
-      <div className="lesson-grid">
-        {mine.map(l => {
-          const t = topicById[l.topicId]
-          const isDone = !!state.lessons[l.id]?.done
-          return (
-            <Link key={l.id} to={`/lessons/${l.id}`} className={`panel lesson-card ${s.tone}`}>
-              <div className="lesson-card-top"><span className="subject-icon"><SubjectIcon id={subject} size={16} /></span>{isDone ? <span className="done-badge"><CheckCircle2 size={12} /> Completed</span> : <span className="stage-badge"><Clock size={10} /> {l.minutes} min</span>}</div>
-              <strong>{l.title}</strong>
-              <small>{t.section.title} · Spec {t.topic.ref}{l.mode === 'revise' ? ' · Exam revision' : ''}</small>
-              <p className="muted-copy">{l.intro}</p>
-            </Link>
-          )
-        })}
+      <div className="lesson-filters">
+        <input type="search" className="lesson-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={`Search ${s.short} lessons, e.g. ${subject === 'cs' ? 'subnet' : subject === 'physics' ? 'fission' : 'integration'}`} aria-label="Search lessons" />
+        <select className="small-select" value={section} onChange={e => setSection(e.target.value)} aria-label="Filter by section">
+          <option value="all">All sections</option>
+          {sectionsWithLessons.map(sec => <option key={sec.id} value={sec.id}>{sec.ref ? `${sec.ref} ` : ''}{sec.title}</option>)}
+        </select>
+        <select className="small-select" value={show} onChange={e => setShow(e.target.value as 'all' | 'todo' | 'done')} aria-label="Filter by completion">
+          <option value="all">All lessons</option>
+          <option value="todo">Not completed</option>
+          <option value="done">Completed</option>
+        </select>
       </div>
+      {groups.length === 0 && <p className="muted-copy">No lessons match. Try a different word or clear the filters.</p>}
+      {groups.map(g => (
+        <section key={g.id} className="lesson-group">
+          <div className="video-group-title">{g.ref ? `${g.ref} · ` : ''}{g.title} <span className="muted-copy small">({g.items.length})</span></div>
+          <div className="lesson-grid">
+            {g.items.map(l => {
+              const t = topicById[l.topicId]
+              const isDone = !!state.lessons[l.id]?.done
+              return (
+                <Link key={l.id} to={`/lessons/${l.id}`} className={`panel lesson-card ${s.tone}`}>
+                  <div className="lesson-card-top"><span className="subject-icon"><SubjectIcon id={subject} size={16} /></span>{isDone ? <span className="done-badge"><CheckCircle2 size={12} /> Completed</span> : <span className="stage-badge"><Clock size={10} /> {l.minutes} min</span>}</div>
+                  <strong>{l.title}</strong>
+                  <small>{t.section.title} · Spec {t.topic.ref}{l.mode === 'revise' ? ' · Exam revision' : ''}</small>
+                  <p className="muted-copy">{l.intro}</p>
+                </Link>
+              )
+            })}
+          </div>
+        </section>
+      ))}
       <section className="panel" style={{ marginTop: 17 }}>
         <div className="panel-heading"><div><div className="section-kicker">COVERAGE</div><h2>{s.short} topics with a lesson so far</h2></div></div>
-        <p className="muted-copy">{mine.length} of {s.sections.reduce((n, x) => n + x.topics.length, 0)} topics have a written lesson. More are being added. Until a topic has one, its topic page links to the matching videos, flashcards and practice questions.</p>
+        <p className="muted-copy">{new Set(mine.map(l => l.topicId)).size} of {s.sections.reduce((n, x) => n + x.topics.length, 0)} topics have a written lesson. More are being added. Until a topic has one, its topic page links to the matching videos, flashcards and practice questions.</p>
       </section>
     </>
   )

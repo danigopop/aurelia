@@ -8,7 +8,7 @@ import { exams, neaDeadlines } from '../data/exams'
 import { subjects, subjectById, topicById } from '../data/subjects'
 import { dayNames, periods } from '../data/timetable'
 import { useStore, type Energy } from '../state/store'
-import { countdownLabel, daysUntil, greeting, longDate, minutes, parseLocal, relativeTime, inTerm, schoolDay, schoolWeek, slotsFor, useNow, weekFor } from '../lib/time'
+import { countdownLabel, daysUntil, greeting, isoDate, longDate, minutes, parseLocal, relativeTime, inTerm, schoolDay, schoolWeek, slotsFor, useNow, weekFor } from '../lib/time'
 import { overallStats, subjectStats } from '../lib/progress'
 import { suggestions } from '../lib/recommend'
 import { SubjectIcon } from '../components/SubjectIcon'
@@ -68,6 +68,11 @@ export function Dashboard() {
   const slots = week ? slotsFor(week, ttDay) : []
   const nowMin = now.getHours() * 60 + now.getMinutes()
   const freePeriods = slots.filter(s => s.kind === 'study' || s.kind === 'none').length
+  const showIso = isoDate(showDate)
+  const daySessions = state.plan.filter(s => s.date === showIso && s.status !== 'skipped')
+  const sessionAt = (start: string) => daySessions.find(s => s.start === start)
+  const periodStarts = new Set(periods.map(p => p.start))
+  const laterSessions = daySessions.filter(s => !periodStarts.has(s.start)).sort((x, y) => x.start.localeCompare(y.start))
 
   const nextNea = neaDeadlines.find(d => daysUntil(d.iso, now) >= 0)
 
@@ -76,7 +81,7 @@ export function Dashboard() {
       <section className="welcome-row">
         <div>
           <div className="eyebrow"><span className="eyebrow-line" /> {longDate(now).toUpperCase()}</div>
-          <h1>{greeting(now)}, {state.displayName || 'there'}<span className="greeting-dot">.</span></h1>
+          <h1>{greeting(now)}{state.displayName ? `, ${state.displayName}` : ''}<span className="greeting-dot">.</span></h1>
           <p className="welcome-sub">{personalLine(state.activity, overall.covered, now)}</p>
         </div>
         <div className="welcome-decoration" aria-hidden="true"><div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="orbit-core"><Sparkles size={24} /></div></div>
@@ -216,12 +221,27 @@ export function Dashboard() {
                       <span className={`tt-bar ${tone ?? slot.kind}`} />
                       <span className="tt-copy"><strong>{slot.title}</strong>{slot.room && <small>{slot.room}{slot.kind === 'lesson' ? ` · ${slot.teacher}` : ''}</small>}</span>
                       {live && <span className="next-exam-label">NOW</span>}
-                      {(slot.kind === 'study' || slot.kind === 'none') && !live && <Coffee size={13} className="tt-free" aria-label="Free period" />}
+                      {(slot.kind === 'study' || slot.kind === 'none') && !live && !sessionAt(p.start) && <Coffee size={13} className="tt-free" aria-label="Free period" />}
+                      {(slot.kind === 'study' || slot.kind === 'none') && sessionAt(p.start) && (() => { const ss = sessionAt(p.start)!; const t = topicById[ss.topicId]; return (
+                        <Link className={`tt-plan ${ss.status}`} to={`/subjects/${ss.subject}/topic/${ss.topicId}`} title={ss.method}>{ss.status === 'done' ? '✓ ' : ''}{subjectById[ss.subject].short}: {t?.topic.title ?? 'Study'}</Link>
+                      ) })()}
                     </div>
                   )
                 })}
               </div>
-              <div className="muted-copy small">{freePeriods} free or private study periods. These will feed the Study Planner.</div>
+              {laterSessions.length > 0 && (
+                <div className="tt-later">
+                  <div className="section-kicker">AFTER SCHOOL · FROM YOUR PLAN</div>
+                  {laterSessions.map(ss => (
+                    <Link key={ss.id} className={`tt-later-row ${ss.status}`} to={`/subjects/${ss.subject}/topic/${ss.topicId}`}>
+                      <span className="tt-period">{ss.start}<small>{ss.minutes} min</small></span>
+                      <span className={`tt-bar ${subjectById[ss.subject].tone}`} />
+                      <span className="tt-copy"><strong>{ss.status === 'done' ? '✓ ' : ''}{topicById[ss.topicId]?.topic.title ?? 'Study'}</strong><small>{subjectById[ss.subject].short} · {ss.method}</small></span>
+                    </Link>
+                  ))}
+                </div>
+              )}
+              <div className="muted-copy small">{daySessions.length ? `${daySessions.length} planned session${daySessions.length > 1 ? 's' : ''} for this day. ` : `${freePeriods} free or private study periods. `}<Link to="/planner">{state.plan.some(s => s.date >= isoDate(now)) ? 'Open study planner' : 'Build a plan to fill them'}</Link></div>
             </>
           )}
         </div>
