@@ -83,6 +83,8 @@ export interface AppState {
   reduceMotion: boolean
   showOtherOptions: boolean
   skeleton?: { done: string[] }
+  /** What happens when a lesson is finished: popup + move on after 5 min (default), popup only, or nothing. */
+  upNext?: 'auto' | 'ask' | 'off'
 }
 
 const KEY = 'aurelia-state-v1'

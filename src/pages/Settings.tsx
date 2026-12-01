@@ -147,6 +147,13 @@ export function SettingsPage() {
           <div className="panel-heading"><div><div className="section-kicker">PLANNER AND VIDEOS</div><h2>Study time</h2></div></div>
           <div className="muted-copy">Evenings {state.availability.weekday} min, Saturdays {state.availability.saturday} min, Sundays {state.availability.sunday} min{state.availability.useFreePeriods ? ', plus free periods' : ''}. <Link to="/planner">Change in the planner</Link>.</div>
           <label className="inline-check"><input type="checkbox" checked={state.showOtherOptions} onChange={e => set('showOtherOptions', e.target.checked)} /> Show Physics videos for options you don't take</label>
+          <label className="inline-check">When I finish a lesson:{' '}
+            <select className="small-select" value={state.upNext ?? 'auto'} onChange={e => set('upNext', e.target.value as 'auto' | 'ask' | 'off')} aria-label="When I finish a lesson">
+              <option value="auto">Show the next lesson, and move on after 5 minutes</option>
+              <option value="ask">Show the next lesson, but wait for me</option>
+              <option value="off">Don't show anything</option>
+            </select>
+          </label>
           <label className="inline-check"><input type="checkbox" checked={state.reduceMotion} onChange={e => set('reduceMotion', e.target.checked)} /> Reduce motion and animations</label>
         </section>
       </div>

@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { AlertTriangle, ArrowLeft, Brain, CheckCircle2, Circle, Clock, Hash, Lightbulb, Link2, Puzzle, PlayCircle, RotateCcw, Sparkles, Target } from 'lucide-react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { AlertTriangle, ArrowLeft, ArrowRight, X, Brain, CheckCircle2, Circle, Clock, Hash, Lightbulb, Link2, Puzzle, PlayCircle, RotateCcw, Sparkles, Target } from 'lucide-react'
 import { lessons } from '../data/content/lessons'
-import type { ExerciseItem, LessonBlock, Question } from '../data/content/types'
+import type { ExerciseItem, Lesson, LessonBlock, Question } from '../data/content/types'
 import { subjects, subjectById, topicById, type SubjectId } from '../data/subjects'
 import { useStore, type Grade } from '../state/store'
 import { Rich } from '../components/Rich'
@@ -17,6 +17,46 @@ import { NotFound } from './NotFound'
 const specOrder: Record<string, number> = {}
 subjects.forEach(sub => { let i = 0; sub.sections.forEach(sec => sec.topics.forEach(t => { specOrder[t.id] = i++ })) })
 
+/** A subject's lessons in specification order (the order of the Lessons page). */
+function lessonsInOrder(subject: SubjectId) {
+  return lessons.filter(l => l.subject === subject && topicById[l.topicId])
+    .map((l, i) => ({ l, i }))
+    .sort((a, b) => (specOrder[a.l.topicId] ?? 999) - (specOrder[b.l.topicId] ?? 999) || a.i - b.i)
+    .map(x => x.l)
+}
+
+const UP_NEXT_MS = 5 * 60 * 1000
+function UpNext({ next, auto, chibi, tutor, onStay }: { next: Lesson; auto: boolean; chibi: string; tutor: string; onStay: () => void }) {
+  const navigate = useNavigate()
+  const [deadline] = useState(() => Date.now() + UP_NEXT_MS)
+  const [left, setLeft] = useState(UP_NEXT_MS)
+  const go = () => navigate(`/lessons/${next.id}`)
+  useEffect(() => {
+    if (!auto) return
+    const id = window.setInterval(() => {
+      const ms = deadline - Date.now()
+      if (ms <= 0) { window.clearInterval(id); go() } else setLeft(ms)
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [auto, deadline]) // eslint-disable-line react-hooks/exhaustive-deps
+  const secs = Math.ceil(left / 1000)
+  return (
+    <div className="up-next" role="dialog" aria-label="Up next">
+      <img src={chibi} alt={tutor} className="up-next-img" />
+      <div className="up-next-body">
+        <div className="section-kicker">NICE WORK · UP NEXT</div>
+        <strong>{next.title}</strong>
+        <small>{next.minutes} min{auto ? <> · moving on in <span className="up-next-time">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</span></> : ''}</small>
+        <div className="up-next-actions">
+          <button className="primary-button" onClick={go}>Go now <ArrowRight size={13} /></button>
+          <button className="ghost-button" onClick={onStay}>Stay here</button>
+        </div>
+      </div>
+      <button className="up-next-close" onClick={onStay} aria-label="Close"><X size={14} /></button>
+    </div>
+  )
+}
+
 export function LessonsPage() {
   const { state } = useStore()
   const [params, setParams] = useSearchParams()
@@ -26,10 +66,7 @@ export function LessonsPage() {
   const [section, setSection] = useState('all')
   const [show, setShow] = useState<'all' | 'todo' | 'done'>('all')
   useEffect(() => { setSection('all') }, [subject])
-  const mine = lessons.filter(l => l.subject === subject && topicById[l.topicId])
-    .map((l, i) => ({ l, i }))
-    .sort((a, b) => (specOrder[a.l.topicId] ?? 999) - (specOrder[b.l.topicId] ?? 999) || a.i - b.i)
-    .map(x => x.l)
+  const mine = lessonsInOrder(subject)
   const done = mine.filter(l => state.lessons[l.id]?.done).length
   const words = query.toLowerCase().split(/\s+/).filter(Boolean)
   const shown = mine.filter(l => {
@@ -169,10 +206,11 @@ function ExerciseBlock({ b }: { b: Extract<LessonBlock, { type: 'exercise' }> })
   )
 }
 
-function WrapUpQuiz({ qs }: { qs: Question[] }) {
+function WrapUpQuiz({ qs, onComplete }: { qs: Question[]; onComplete?: () => void }) {
   const [res, setRes] = useState<Record<string, boolean>>({})
   const answered = Object.keys(res).length
   const right = Object.values(res).filter(Boolean).length
+  useEffect(() => { if (qs.length && answered === qs.length) onComplete?.() }, [answered]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <section className="panel">
       <div className="panel-heading"><div><div className="section-kicker">WRAP-UP QUIZ · EVERY SKILL IN THIS LESSON</div><h2>End-of-lesson quiz</h2></div><span className="stage-badge">{answered}/{qs.length} answered{answered ? ` · ${right} correct` : ''}</span></div>
@@ -228,6 +266,8 @@ export function LessonView() {
   const { lessonId } = useParams()
   const store = useStore()
   const l = lessons.find(x => x.id === lessonId)
+  const [upNext, setUpNext] = useState(false)
+  useEffect(() => { setUpNext(false) }, [lessonId])
   useEffect(() => {
     if (l) store.update(s => ({ ...s, lessons: { ...s.lessons, [l.id]: { ...s.lessons[l.id], opened: new Date().toISOString() } } }))
     window.scrollTo(0, 0)
@@ -240,12 +280,14 @@ export function LessonView() {
   const headings = l.blocks.filter((b): b is Extract<LessonBlock, { type: 'heading' }> => b.type === 'heading')
   const vids = videosForTopic(l.topicId).direct.length
   const extraQs = (questionsByTopic[l.topicId] ?? []).length - l.checks.length
-  const siblings = lessons.filter(x => x.subject === l.subject)
+  const siblings = lessonsInOrder(l.subject)
   const idx = siblings.indexOf(l)
   const toggleDone = () => {
     store.update(st => ({ ...st, lessons: { ...st.lessons, [l.id]: { ...st.lessons[l.id], done: done ? undefined : new Date().toISOString() } } }))
-    if (!done) store.log({ kind: 'lesson', subject: s.id, topicId: l.topicId, text: `Completed lesson: ${l.title}` })
+    if (!done) { store.log({ kind: 'lesson', subject: s.id, topicId: l.topicId, text: `Completed lesson: ${l.title}` }); setUpNext(true) }
   }
+  const nextLesson = siblings[idx + 1]
+  const upNextMode = store.state.upNext ?? 'auto'
   return (
     <>
       <Link className="back-link" to={`/lessons?subject=${s.id}`}><ArrowLeft size={14} /> {s.short} lessons</Link>
@@ -273,7 +315,7 @@ export function LessonView() {
             <div className="panel-heading"><div><div className="section-kicker">KEY POINTS</div><h2>Summary</h2></div></div>
             <ul className="summary-list">{l.summary.map(x => <li key={x}><Rich text={x} /></li>)}</ul>
           </section>
-          <WrapUpQuiz qs={[...l.checks, ...(l.quiz ?? [])]} />
+          <WrapUpQuiz key={l.id} qs={[...l.checks, ...(l.quiz ?? [])]} onComplete={() => setUpNext(true)} />
         </article>
         <aside className="topic-side">
           {headings.length > 2 && (
@@ -301,6 +343,7 @@ export function LessonView() {
           </section>
         </aside>
       </div>
+      {upNext && nextLesson && upNextMode !== 'off' && <UpNext key={l.id} next={nextLesson} auto={upNextMode === 'auto'} chibi={tutorById[s.id].chibi} tutor={tutorById[s.id].name} onStay={() => setUpNext(false)} />}
     </>
   )
 }
