@@ -11,6 +11,7 @@ import { AiMarker } from '../components/AiMarker'
 import { SubjectIcon } from '../components/SubjectIcon'
 import { videosForTopic } from '../lib/videos'
 import { questionsByTopic } from '../data/content/questions'
+import { tutorById } from '../data/tutors'
 import { NotFound } from './NotFound'
 
 const specOrder: Record<string, number> = {}
@@ -291,7 +292,7 @@ export function LessonView() {
             <div className="tool-list">
               <Link className="tool-row" to={`/videos?subject=${s.id}&topic=${t.topic.id}`}><span className={`tool-icon tone-${s.tone}`}><PlayCircle size={16} /></span><span className="tool-copy"><strong>Videos</strong><small>{vids} from your playlists</small></span></Link>
               <Link className="tool-row" to={`/practice?topic=${t.topic.id}`}><span className={`tool-icon tone-${s.tone}`}><Target size={16} /></span><span className="tool-copy"><strong>Practice</strong><small>{extraQs > 0 ? `${extraQs} more questions` : 'Questions and flashcards'}</small></span></Link>
-              <Link className="tool-row" to={`/tutors?subject=${s.id}&topic=${t.topic.id}`}><span className={`tool-icon tone-${s.tone}`}><Brain size={16} /></span><span className="tool-copy"><strong>Ask your tutor</strong><small>Go deeper on {t.topic.title.toLowerCase()}</small></span></Link>
+              <Link className="tool-row" to={`/tutors?subject=${s.id}&topic=${t.topic.id}`}><img className="tool-icon chibi" src={tutorById[s.id].chibi} alt="" /><span className="tool-copy"><strong>Ask {tutorById[s.id].name}</strong><small>Go deeper on {t.topic.title.toLowerCase()}</small></span></Link>
             </div>
           </section>
           <section className="panel topic-nav-panel">

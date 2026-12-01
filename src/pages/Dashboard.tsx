@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Activity, BookOpen, Brain, Check, ChevronRight, Clock3, Coffee, Flag, Layers3, Play,
@@ -12,6 +12,7 @@ import { countdownLabel, daysUntil, greeting, isoDate, longDate, minutes, parseL
 import { overallStats, subjectStats } from '../lib/progress'
 import { suggestions } from '../lib/recommend'
 import { SubjectIcon } from '../components/SubjectIcon'
+import { tutors } from '../data/tutors'
 
 const energyCopy: Record<Energy, string> = {
   Gentle: 'Short videos, flashcards, guided examples and light recall.',
@@ -183,6 +184,16 @@ export function Dashboard() {
             <Link to="/practice"><Target size={15} /> Practice</Link>
             <Link to="/tutors"><Brain size={15} /> Ask a tutor</Link>
             <Link to="/planner"><School size={15} /> Timetable</Link>
+          </div>
+          <div className="tutor-mini">
+            <span className="tutor-mini-label">Your tutors</span>
+            <div className="tutor-mini-row">
+              {tutors.map(t => (
+                <Link key={t.id} to={t.id === 'stageseat' ? '/tutors?tutor=stageseat' : `/tutors?subject=${t.id}`} style={{ '--tutor': t.accent, '--tutor-soft': t.accentSoft } as CSSProperties} title={`${t.name} · ${t.subject}`}>
+                  <img src={t.chibi} alt="" /><span><strong>{t.name}</strong><small>{t.subject}</small></span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 

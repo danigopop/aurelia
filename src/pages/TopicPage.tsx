@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, BookOpen, Brain, ClipboardCheck, Info, Layers3, Library, PlayCircle, Target } from 'lucide-react'
 import { allTopics, topicById } from '../data/subjects'
 import { featureStages, withParam } from '../data/stages'
+import { tutorById } from '../data/tutors'
 import { lessonsByTopic } from '../data/content/lessons'
 import { questionsByTopic } from '../data/content/questions'
 import { cardsByTopic } from '../data/content/flashcards'
@@ -58,7 +59,7 @@ export function TopicPage() {
     { key: 'cards', label: 'Flashcards', icon: Layers3, to: withParam(featureStages.flashcards.path, `topic=${topic.id}`), blurb: cards ? `${cards} cards` : 'No cards for this topic yet' },
     { key: 'diag', label: 'Diagnostic quiz', icon: ClipboardCheck, to: withParam(featureStages.diagnostic.path, `subject=${subject.id}`), blurb: sectionQs ? `${section.title}: find your starting point` : 'Not enough questions in this section yet' },
     { key: 'notes', label: 'Revision library', icon: Library, to: `/library?subject=${subject.id}`, blurb: 'All PMT notes for this subject, plus exam board links' },
-    { key: 'tutor', label: 'Ask your tutor', icon: Brain, to: `/tutors?subject=${subject.id}&topic=${topic.id}`, blurb: `Teach, guide, test or mark: ${topic.title}` }
+    { key: 'tutor', label: `Ask ${tutorById[subject.id].name}`, icon: Brain, to: `/tutors?subject=${subject.id}&topic=${topic.id}`, blurb: `Teach, guide, test or mark: ${topic.title}` }
   ]
 
   return (
@@ -103,7 +104,7 @@ export function TopicPage() {
                 const Icon = tool.icon
                 return (
                   <Link key={tool.key} to={tool.to} className="tool-row">
-                    <span className={`tool-icon tone-${subject.tone}`}><Icon size={17} /></span>
+                    {tool.key === 'tutor' ? <img className="tool-icon chibi" src={tutorById[subject.id].chibi} alt="" /> : <span className={`tool-icon tone-${subject.tone}`}><Icon size={17} /></span>}
                     <span className="tool-copy"><strong>{tool.label}</strong><small>{tool.blurb}</small></span>
                   </Link>
                 )
