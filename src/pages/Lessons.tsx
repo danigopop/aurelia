@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { AlertTriangle, ArrowLeft, ArrowRight, X, Brain, CheckCircle2, Circle, Clock, Hash, Lightbulb, Link2, Puzzle, PlayCircle, RotateCcw, Sparkles, Target } from 'lucide-react'
+import { AlertTriangle, ArrowLeft, Brain, CheckCircle2, Circle, Clock, Hash, Lightbulb, Link2, Puzzle, PlayCircle, RotateCcw, Sparkles, Target } from 'lucide-react'
 import { lessons } from '../data/content/lessons'
-import type { ExerciseItem, Lesson, LessonBlock, Question } from '../data/content/types'
+import type { ExerciseItem, LessonBlock, Question } from '../data/content/types'
 import { subjects, subjectById, topicById, type SubjectId } from '../data/subjects'
 import { useStore, type Grade } from '../state/store'
 import { Rich } from '../components/Rich'
@@ -13,6 +13,8 @@ import { videosForTopic } from '../lib/videos'
 import { questionsByTopic } from '../data/content/questions'
 import { tutorById } from '../data/tutors'
 import { NotFound } from './NotFound'
+import { Nudge } from '../components/Nudge'
+import { activeStudy } from '../lib/studyPeriod'
 
 const specOrder: Record<string, number> = {}
 subjects.forEach(sub => { let i = 0; sub.sections.forEach(sec => sec.topics.forEach(t => { specOrder[t.id] = i++ })) })
@@ -23,38 +25,6 @@ function lessonsInOrder(subject: SubjectId) {
     .map((l, i) => ({ l, i }))
     .sort((a, b) => (specOrder[a.l.topicId] ?? 999) - (specOrder[b.l.topicId] ?? 999) || a.i - b.i)
     .map(x => x.l)
-}
-
-const UP_NEXT_MS = 5 * 60 * 1000
-function UpNext({ next, auto, chibi, tutor, onStay }: { next: Lesson; auto: boolean; chibi: string; tutor: string; onStay: () => void }) {
-  const navigate = useNavigate()
-  const [deadline] = useState(() => Date.now() + UP_NEXT_MS)
-  const [left, setLeft] = useState(UP_NEXT_MS)
-  const go = () => navigate(`/lessons/${next.id}`)
-  useEffect(() => {
-    if (!auto) return
-    const id = window.setInterval(() => {
-      const ms = deadline - Date.now()
-      if (ms <= 0) { window.clearInterval(id); go() } else setLeft(ms)
-    }, 1000)
-    return () => window.clearInterval(id)
-  }, [auto, deadline]) // eslint-disable-line react-hooks/exhaustive-deps
-  const secs = Math.ceil(left / 1000)
-  return (
-    <div className="up-next" role="dialog" aria-label="Up next">
-      <img src={chibi} alt={tutor} className="up-next-img" />
-      <div className="up-next-body">
-        <div className="section-kicker">NICE WORK · UP NEXT</div>
-        <strong>{next.title}</strong>
-        <small>{next.minutes} min{auto ? <> · moving on in <span className="up-next-time">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, '0')}</span></> : ''}</small>
-        <div className="up-next-actions">
-          <button className="primary-button" onClick={go}>Go now <ArrowRight size={13} /></button>
-          <button className="ghost-button" onClick={onStay}>Stay here</button>
-        </div>
-      </div>
-      <button className="up-next-close" onClick={onStay} aria-label="Close"><X size={14} /></button>
-    </div>
-  )
 }
 
 export function LessonsPage() {
@@ -267,6 +237,7 @@ export function LessonView() {
   const store = useStore()
   const l = lessons.find(x => x.id === lessonId)
   const [upNext, setUpNext] = useState(false)
+  const navigate = useNavigate()
   useEffect(() => { setUpNext(false) }, [lessonId])
   useEffect(() => {
     if (l) store.update(s => ({ ...s, lessons: { ...s.lessons, [l.id]: { ...s.lessons[l.id], opened: new Date().toISOString() } } }))
@@ -288,6 +259,8 @@ export function LessonView() {
   }
   const nextLesson = siblings[idx + 1]
   const upNextMode = store.state.upNext ?? 'auto'
+  // In a planned study period the study guide leads instead.
+  const inStudyPeriod = !!activeStudy(store.state, new Date())
   return (
     <>
       <Link className="back-link" to={`/lessons?subject=${s.id}`}><ArrowLeft size={14} /> {s.short} lessons</Link>
@@ -343,7 +316,7 @@ export function LessonView() {
           </section>
         </aside>
       </div>
-      {upNext && nextLesson && upNextMode !== 'off' && <UpNext key={l.id} next={nextLesson} auto={upNextMode === 'auto'} chibi={tutorById[s.id].chibi} tutor={tutorById[s.id].name} onStay={() => setUpNext(false)} />}
+      {upNext && nextLesson && upNextMode !== 'off' && !inStudyPeriod && <Nudge key={l.id} kicker="NICE WORK · UP NEXT" title={nextLesson.title} detail={`${nextLesson.minutes} min`} chibi={tutorById[s.id].chibi} alt={tutorById[s.id].name} auto={upNextMode === 'auto'} onGo={() => navigate(`/lessons/${nextLesson.id}`)} onStay={() => setUpNext(false)} />}
     </>
   )
 }

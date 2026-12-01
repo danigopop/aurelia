@@ -7,6 +7,7 @@ import { subjects, subjectById, topicById, type SubjectId } from '../data/subjec
 import { useStore } from '../state/store'
 import { longDate, useNow } from '../lib/time'
 import { SearchBox } from './SearchBox'
+import { StudyGuide } from './StudyGuide'
 import { SubjectIcon } from './SubjectIcon'
 import { lessons } from '../data/content/lessons'
 
@@ -168,6 +169,7 @@ export function Layout() {
         </header>
         <div className="content" id="main-content">
           <Outlet />
+          <StudyGuide />
           <footer className="footer"><span>✦</span> Aurelia <i>·</i> Your learning. Your pace. <span className="footer-right">Updated {__BUILD__}</span></footer>
         </div>
       </main>
